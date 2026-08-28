@@ -165,6 +165,9 @@ document.addEventListener('DOMContentLoaded', () => {
             proj_badge_metasploit: "METASPLOIT MODULE • PR #21616",
             proj_flowise_title: "Flowise RCE Module & Session Security (Metasploit PR #21616)",
             proj_flowise_desc: "Official Metasploit Framework exploit module (Pull Request #21616) targeting authenticated RCE and session security bypass vectors.",
+            proj_flowise_link_pr: "GitHub PR #21616",
+            proj_flowise_link_db: "Rapid7 VeDB",
+            proj_flowise_link_blog: "Rapid7 Release Wrap-Up",
 
             proj_badge_lab: "CYBER SECURITY LAB",
             proj_lab_title: "JafarovSecLab — Interactive Exploitation Suite",
@@ -237,6 +240,9 @@ document.addEventListener('DOMContentLoaded', () => {
             proj_badge_metasploit: "METASPLOIT MODÜLÜ • PR #21616",
             proj_flowise_title: "Flowise RCE Module & Session Security (Metasploit PR #21616)",
             proj_flowise_desc: "Resmi Metasploit Framework modülü (Pull Request #21616) — oturum güvenliği atlatma ve yetkili RCE sömürü vektörleri.",
+            proj_flowise_link_pr: "GitHub PR #21616",
+            proj_flowise_link_db: "Rapid7 VeDB",
+            proj_flowise_link_blog: "Rapid7 Release Wrap-Up",
 
             proj_badge_lab: "SİBER GÜVENLİK LABORATUVARI",
             proj_lab_title: "JafarovSecLab — İnteraktif Zafiyet Laboratuvarı",
@@ -309,6 +315,9 @@ document.addEventListener('DOMContentLoaded', () => {
             proj_badge_metasploit: "METASPLOIT MODULU • PR #21616",
             proj_flowise_title: "Flowise RCE Module & Session Security (Metasploit PR #21616)",
             proj_flowise_desc: "Rəsmi Metasploit Framework modulu (Pull Request #21616) — RCE və seans təhlükəsizlik istismarı.",
+            proj_flowise_link_pr: "GitHub PR #21616",
+            proj_flowise_link_db: "Rapid7 VeDB",
+            proj_flowise_link_blog: "Rapid7 Release Wrap-Up",
 
             proj_badge_lab: "KİBERTƏHLÜKƏSİZLİK LABORATORİYASI",
             proj_lab_title: "JafarovSecLab — İnteraktiv Zəiflik Laboratoriyası",
