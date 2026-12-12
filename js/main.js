@@ -72,7 +72,7 @@
             edu_phd_title: "PhD in Computer Engineering",
             edu_phd_school: "Düzce University / Computer Engineering",
             edu_phd_date: "2026 - Present",
-            edu_phd_desc: "Ongoing doctoral studies, continuing research on explainable AI and deep learning for software vulnerability detection.",
+            edu_phd_desc: "Ongoing doctoral research on neuro-symbolic, CPU-first and multi-language software vulnerability verification, combining program analysis with explainable deep learning.",
             edu_msc_title: "MSc in Computer Engineering",
             edu_msc_school: "Düzce University / Advanced AI Research",
             edu_msc_date: "2024 - 2026",
@@ -129,6 +129,13 @@
             proj_badge_proxy: "Open Source Tool · Rust",
             proj_proxy_title: "AJProxy — HTTP/HTTPS Interception Proxy & Pentest Workbench",
             proj_proxy_desc: "High-performance interception proxy written from the ground up in Rust: native TLS interception, live request editing, Intruder fuzzing engine (Sniper, Battering Ram, Pitchfork, Cluster Bomb), RFC 6455 WebSocket suite, Repeater, Decoder and Comparer.",
+            proj_badge_phd: "Doctoral Research · In Progress",
+            proj_phd_title: "Neuro-Symbolic Vulnerability Verification",
+            proj_phd_desc: "A neuro-symbolic, CPU-first and multi-language vulnerability verification approach that reasons about source code without compiling it.",
+            proj_badge_xdr: "Security Platform · In Development",
+            proj_xdr_title: "Unified XDR Platform",
+            proj_xdr_desc: "Rust-based cross-platform EDR agent, SIEM/SOAR server and AI-assisted detection pipeline.",
+            proj_in_dev: "In development",
 
             sec_contact_title: "Interactive Terminal & Contact",
             contact_sub: "Reach out by email or social profiles — or explore the interactive terminal below.",
@@ -179,7 +186,7 @@
             edu_phd_title: "Bilgisayar Mühendisliği Doktora (PhD)",
             edu_phd_school: "Düzce Üniversitesi / Bilgisayar Mühendisliği",
             edu_phd_date: "2026 - Devam ediyor",
-            edu_phd_desc: "Yazılım zafiyet tespiti için açıklanabilir yapay zeka ve derin öğrenme üzerine araştırmaların sürdürüldüğü doktora çalışmaları.",
+            edu_phd_desc: "Program analizini açıklanabilir derin öğrenmeyle birleştiren; nöro-sembolik, CPU'da çalışan ve çok dilli yazılım zafiyet doğrulama üzerine sürdürülen doktora araştırması.",
             edu_msc_title: "Bilgisayar Mühendisliği Yüksek Lisans (MSc)",
             edu_msc_school: "Düzce Üniversitesi / İleri YZ Araştırmaları",
             edu_msc_date: "2024 - 2026",
@@ -236,6 +243,13 @@
             proj_badge_proxy: "Açık Kaynak Araç · Rust",
             proj_proxy_title: "AJProxy — HTTP/HTTPS Yakalama Proxy'si & Sızma Testi Çalışma Ortamı",
             proj_proxy_desc: "Sıfırdan Rust ile yazılmış yüksek performanslı yakalama proxy'si: yerel TLS yakalama, canlı istek düzenleme, Intruder fuzzing motoru (Sniper, Battering Ram, Pitchfork, Cluster Bomb), RFC 6455 WebSocket paketi, Repeater, Decoder ve Comparer.",
+            proj_badge_phd: "Doktora Araştırması · Devam Ediyor",
+            proj_phd_title: "Nöro-Sembolik Zafiyet Doğrulama",
+            proj_phd_desc: "Kaynak kodu derlemeden analiz eden; nöro-sembolik, CPU'da çalışan ve çok dilli bir zafiyet doğrulama yaklaşımı.",
+            proj_badge_xdr: "Güvenlik Platformu · Geliştiriliyor",
+            proj_xdr_title: "Bütünleşik XDR Platformu",
+            proj_xdr_desc: "Rust tabanlı, platformlar arası EDR ajanı, SIEM/SOAR sunucusu ve yapay zeka destekli tespit hattı.",
+            proj_in_dev: "Geliştiriliyor",
 
             sec_contact_title: "İnteraktif Terminal & İletişim",
             contact_sub: "E-posta veya sosyal profiller üzerinden ulaşın — ya da aşağıdaki interaktif terminali keşfedin.",
@@ -286,7 +300,7 @@
             edu_phd_title: "Kompüter Mühəndisliyi üzrə Doktorantura (PhD)",
             edu_phd_school: "Düzce Universiteti / Kompüter Mühəndisliyi",
             edu_phd_date: "2026 - Davam edir",
-            edu_phd_desc: "Proqram təminatı zəifliklərinin təyini üçün izah edilə bilən süni intellekt və dərin öyrənmə üzrə tədqiqatların davam etdirildiyi doktorantura təhsili.",
+            edu_phd_desc: "Proqram analizini izah edilə bilən dərin öyrənmə ilə birləşdirən; neyro-simvolik, CPU-da işləyən və çoxdilli proqram təminatı zəifliklərinin yoxlanılması üzrə davam edən doktorantura tədqiqatı.",
             edu_msc_title: "Kompüter Mühəndisliyi Magistr (MSc)",
             edu_msc_school: "Düzce Universiteti / İrəli Sİ Tədqiqatları",
             edu_msc_date: "2024 - 2026",
@@ -343,6 +357,13 @@
             proj_badge_proxy: "Açıq Mənbə Alət · Rust",
             proj_proxy_title: "AJProxy — HTTP/HTTPS Ələ Keçirmə Proksisi & Pentest Mühiti",
             proj_proxy_desc: "Sıfırdan Rust ilə yazılmış yüksək performanslı ələ keçirmə proksisi: yerli TLS ələ keçirmə, canlı sorğu redaktəsi, Intruder fuzzing mühərriki (Sniper, Battering Ram, Pitchfork, Cluster Bomb), RFC 6455 WebSocket paketi, Repeater, Decoder və Comparer.",
+            proj_badge_phd: "Doktorantura Tədqiqatı · Davam Edir",
+            proj_phd_title: "Neyro-Simvolik Zəiflik Yoxlanılması",
+            proj_phd_desc: "Mənbə kodunu kompilyasiya etmədən təhlil edən; neyro-simvolik, CPU-da işləyən və çoxdilli zəiflik yoxlama yanaşması.",
+            proj_badge_xdr: "Təhlükəsizlik Platforması · İnkişaf Etdirilir",
+            proj_xdr_title: "Vahid XDR Platforması",
+            proj_xdr_desc: "Rust əsaslı, platformalararası EDR agenti, SIEM/SOAR serveri və süni intellekt dəstəkli aşkarlama xətti.",
+            proj_in_dev: "İnkişaf etdirilir",
 
             sec_contact_title: "İnteraktiv Terminal & Əlaqə",
             contact_sub: "E-poçt və ya sosial profillər vasitəsilə əlaqə saxlayın — və ya aşağıdakı interaktiv terminalı kəşf edin.",
@@ -868,6 +889,15 @@ native TLS interception, live request editing, Intruder fuzzing engine
 (Sniper · Battering Ram · Pitchfork · Cluster Bomb), RFC 6455 WebSocket suite,
 Repeater, Decoder and Comparer.
 source: https://github.com/jafarov007/AJProxy`,
+        'projects/xdr-platform.md':
+`# Unified XDR Platform  [in development · private]
+Rust-based cross-platform EDR agent, SIEM/SOAR server and AI-assisted
+detection pipeline (Linux · Windows · macOS).`,
+        'projects/phd-research.md':
+`# Neuro-Symbolic Vulnerability Verification  [PhD research · in progress]
+A neuro-symbolic, CPU-first and multi-language vulnerability verification
+approach that reasons about source code without compiling it.
+Düzce University · Computer Engineering`,
         'projects/metasploit-flowise.md':
 `# Flowise RCE Module & Session Security — Metasploit PR #21616
 Official Metasploit Framework exploit module targeting authenticated RCE and
@@ -1014,7 +1044,9 @@ source: https://github.com/jafarov007/VuldGemma`
         projects: { desc: 'open-source projects', run: () => [
             line('t-head', 'Projects & open source:'),
             line('', '• AJProxy — Rust HTTP/HTTPS interception proxy · ', cmdLink('cat projects/ajproxy.md'), ' · ', cmdLink('open ajproxy')),
-            line('', '• Metasploit PR #21616 — Flowise RCE module · ', cmdLink('cat projects/metasploit-flowise.md'), ' · ', cmdLink('open metasploit'))
+            line('', '• Metasploit PR #21616 — Flowise RCE module · ', cmdLink('cat projects/metasploit-flowise.md'), ' · ', cmdLink('open metasploit')),
+            line('', '• Unified XDR Platform (in development) · ', cmdLink('cat projects/xdr-platform.md')),
+            line('', '• PhD research: neuro-symbolic vulnerability verification · ', cmdLink('cat projects/phd-research.md'))
         ]},
         publications: { desc: 'research papers', run: () => [
             line('t-head', 'Academic publications & exploits:'),
