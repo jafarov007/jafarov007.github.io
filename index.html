@@ -102,23 +102,23 @@
             <div class="container">
                 <div class="hero-grid">
                     <div class="hero-copy">
-                        <span class="status-pill">
+                        <span class="status-pill reveal" data-reveal="down">
                             <span class="status-dot" aria-hidden="true"></span>
                             <span data-i18n="hero_badge">AI & Cybersecurity Researcher</span>
                         </span>
 
-                        <h1 class="hero-title"><span data-i18n="hero_name">Abdul Jafarov</span><span class="accent-dot">.</span></h1>
+                        <h1 class="hero-title reveal" data-reveal="up"><span data-i18n="hero_name">Abdul Jafarov</span><span class="accent-dot">.</span></h1>
 
-                        <p class="hero-role" aria-live="off">
+                        <p class="hero-role reveal" data-reveal="left" aria-live="off">
                             <span class="prompt" aria-hidden="true">&gt;</span>
                             <span id="typing-text">AI & Cyber Security Researcher</span><span class="caret" aria-hidden="true"></span>
                         </p>
 
-                        <p class="hero-bio" data-i18n="hero_bio_short">
+                        <p class="hero-bio reveal" data-reveal="up" data-i18n="hero_bio_short">
                             Continuous learner, researcher, and builder exploring the intersection of Artificial Intelligence, Deep Learning, and Cybersecurity.
                         </p>
 
-                        <div class="hero-ctas">
+                        <div class="hero-ctas reveal" data-reveal="up">
                             <a href="#research" class="btn btn-primary">
                                 <i class="fa-solid fa-flask" aria-hidden="true"></i>
                                 <span data-i18n="btn_projects">Explore Research</span>
@@ -129,7 +129,7 @@
                             </a>
                         </div>
 
-                        <div class="hero-social">
+                        <div class="hero-social reveal" data-reveal="up">
                             <a class="chip-link" href="https://profile.hackthebox.com/profile/019d212c-c348-7008-9069-35beb7cd9b38?utm_medium=copy_url" target="_blank" rel="noopener">
                                 <i class="fa-solid fa-cube" style="color: var(--emerald)" aria-hidden="true"></i> HTB Profile
                             </a>
@@ -142,7 +142,8 @@
                         </div>
                     </div>
 
-                    <figure class="portrait">
+                    <div class="portrait-wrap">
+                    <figure class="portrait reveal" data-reveal="tilt-right">
                         <div class="portrait-frame">
                             <picture>
                                 <source srcset="assets/profile.webp" type="image/webp">
@@ -158,22 +159,23 @@
                             </span>
                         </figcaption>
                     </figure>
+                    </div>
                 </div>
 
-                <dl class="stats reveal">
+                <dl class="stats reveal" data-reveal="zoom">
                     <div class="stat">
                         <dt class="sr-only">Publications</dt>
-                        <dd class="stat-value">2</dd>
+                        <dd class="stat-value"><span class="num" data-count="2">2</span></dd>
                         <dd class="stat-label" data-i18n="stat_pubs">Academic publications (GNN models)</dd>
                     </div>
                     <div class="stat">
                         <dt class="sr-only">Hack The Box</dt>
-                        <dd class="stat-value">0.04<small>%</small></dd>
+                        <dd class="stat-value"><span class="num" data-count="0.04" data-decimals="2">0.04</span><small>%</small></dd>
                         <dd class="stat-label" data-i18n="stat_htb">Top global HTB users · AWS Fortress</dd>
                     </div>
                     <div class="stat">
                         <dt class="sr-only">Metasploit</dt>
-                        <dd class="stat-value">#21616</dd>
+                        <dd class="stat-value">#<span class="num" data-count="21616">21616</span></dd>
                         <dd class="stat-label" data-i18n="stat_msf">Metasploit Framework pull request</dd>
                     </div>
                     <div class="stat">
@@ -194,7 +196,7 @@
                 </div>
 
                 <div class="about-grid">
-                    <div class="reveal">
+                    <div class="reveal" data-reveal="left">
                         <p class="about-lead" data-i18n="sec_about_desc">
                             Passionate AI and Cybersecurity Engineer focused on developing explainable deep learning models for software vulnerability detection, automated exploit analysis, and hardware security. Blending academic research with hands-on offensive security.
                         </p>
@@ -203,14 +205,14 @@
                         </p>
 
                         <div class="pillars">
-                            <div class="pillar"><span class="icon-box tint-cyan" aria-hidden="true"><i class="fa-solid fa-brain"></i></span>AI & GNNs</div>
-                            <div class="pillar"><span class="icon-box tint-rose" aria-hidden="true"><i class="fa-solid fa-user-ninja"></i></span>Cyber Security</div>
-                            <div class="pillar"><span class="icon-box tint-emerald" aria-hidden="true"><i class="fa-solid fa-microchip"></i></span>Embedded & Rust</div>
-                            <div class="pillar"><span class="icon-box tint-amber" aria-hidden="true"><i class="fa-brands fa-python"></i></span>Python Tooling</div>
+                            <div class="pillar reveal" data-reveal="zoom"><span class="icon-box tint-cyan" aria-hidden="true"><i class="fa-solid fa-brain"></i></span>AI & GNNs</div>
+                            <div class="pillar reveal" data-reveal="zoom"><span class="icon-box tint-rose" aria-hidden="true"><i class="fa-solid fa-user-ninja"></i></span>Cyber Security</div>
+                            <div class="pillar reveal" data-reveal="zoom"><span class="icon-box tint-emerald" aria-hidden="true"><i class="fa-solid fa-microchip"></i></span>Embedded & Rust</div>
+                            <div class="pillar reveal" data-reveal="zoom"><span class="icon-box tint-amber" aria-hidden="true"><i class="fa-brands fa-python"></i></span>Python Tooling</div>
                         </div>
                     </div>
 
-                    <aside class="facts reveal">
+                    <aside class="facts reveal" data-reveal="right">
                         <div class="card">
                             <div class="label" data-i18n="side_quick_stats">Quick Stats</div>
                             <ul class="fact-list">
@@ -240,7 +242,7 @@
                 </div>
 
                 <ol class="timeline">
-                    <li class="timeline-item reveal">
+                    <li class="timeline-item reveal" data-reveal="tilt-left">
                         <span class="icon-box tint-cyan" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
                         <div class="card">
                             <div class="timeline-head">
@@ -251,7 +253,7 @@
                             <p data-i18n="edu_msc_desc">Focusing on Graph Neural Networks, Transformer Architectures (CodeBERT, Gemma), and Multi-Modal AI models for vulnerability identification.</p>
                         </div>
                     </li>
-                    <li class="timeline-item reveal">
+                    <li class="timeline-item reveal" data-reveal="tilt-right">
                         <span class="icon-box tint-sky" aria-hidden="true"><i class="fa-solid fa-building-columns"></i></span>
                         <div class="card">
                             <div class="timeline-head">
@@ -275,7 +277,7 @@
                 </div>
 
                 <div class="grid-2">
-                    <article class="card card-interactive exp-card reveal">
+                    <article class="card card-interactive exp-card reveal" data-reveal="left">
                         <div class="exp-card-head">
                             <span class="icon-box tint-cyan" aria-hidden="true"><i class="fa-solid fa-brain"></i></span>
                             <h3 data-i18n="exp_ai_title">AI & Deep Learning</h3>
@@ -284,7 +286,7 @@
                         <div class="tags"><span class="tag">PyTorch</span><span class="tag">GNNs</span><span class="tag">Transformers</span></div>
                     </article>
 
-                    <article class="card card-interactive exp-card reveal">
+                    <article class="card card-interactive exp-card reveal" data-reveal="right">
                         <div class="exp-card-head">
                             <span class="icon-box tint-rose" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
                             <h3 data-i18n="exp_sec_title">Cyber Security & Ethical Hacking</h3>
@@ -293,7 +295,7 @@
                         <div class="tags"><span class="tag">Metasploit</span><span class="tag">HTB</span><span class="tag">Burp Suite</span></div>
                     </article>
 
-                    <article class="card card-interactive exp-card reveal">
+                    <article class="card card-interactive exp-card reveal" data-reveal="left">
                         <div class="exp-card-head">
                             <span class="icon-box tint-emerald" aria-hidden="true"><i class="fa-solid fa-microchip"></i></span>
                             <h3 data-i18n="exp_emb_title">Embedded Systems & Hardware</h3>
@@ -302,7 +304,7 @@
                         <div class="tags"><span class="tag">C/C++</span><span class="tag">Rust</span><span class="tag">ARM</span></div>
                     </article>
 
-                    <article class="card card-interactive exp-card reveal">
+                    <article class="card card-interactive exp-card reveal" data-reveal="right">
                         <div class="exp-card-head">
                             <span class="icon-box tint-amber" aria-hidden="true"><i class="fa-brands fa-python"></i></span>
                             <h3 data-i18n="exp_py_title">Python & System Automation</h3>
@@ -325,7 +327,7 @@
 
                 <div class="grid-2">
                     <!-- Paper 1 -->
-                    <article class="card card-interactive research-card reveal">
+                    <article class="card card-interactive research-card reveal" data-reveal="flip">
                         <div class="research-top">
                             <span class="kind-badge is-cyan" data-i18n="pub_badge_conf">International Conference</span>
                             <i class="fa-solid fa-scroll" style="color: var(--accent)" aria-hidden="true"></i>
@@ -339,7 +341,7 @@
                     </article>
 
                     <!-- Paper 2 -->
-                    <article class="card card-interactive research-card reveal">
+                    <article class="card card-interactive research-card reveal" data-reveal="flip">
                         <div class="research-top">
                             <span class="kind-badge is-rose" data-i18n="pub_badge_journal">Research Paper</span>
                             <i class="fa-solid fa-book-bookmark" style="color: var(--rose)" aria-hidden="true"></i>
@@ -355,7 +357,7 @@
                     </article>
 
                     <!-- Project 3: Metasploit -->
-                    <article class="card card-interactive research-card reveal">
+                    <article class="card card-interactive research-card reveal" data-reveal="flip">
                         <div class="research-top">
                             <span class="kind-badge is-emerald" data-i18n="proj_badge_metasploit">Metasploit Module • PR #21616</span>
                             <i class="fa-solid fa-terminal" style="color: var(--emerald)" aria-hidden="true"></i>
@@ -379,7 +381,7 @@
                     </article>
 
                     <!-- Project 4: AJProxy -->
-                    <article class="card card-interactive research-card reveal">
+                    <article class="card card-interactive research-card reveal" data-reveal="flip">
                         <div class="research-top">
                             <span class="kind-badge is-amber" data-i18n="proj_badge_proxy">Open Source Tool · Rust</span>
                             <i class="fa-brands fa-rust" style="color: var(--amber)" aria-hidden="true"></i>
@@ -406,11 +408,11 @@
                         <span class="eyebrow">05</span>
                         <h2 class="section-title" data-i18n="sec_achieve_title">Achievements & Certifications</h2>
                     </div>
-                    <span class="honor-pill reveal"><i class="fa-solid fa-medal" aria-hidden="true"></i> <span data-i18n="achieve_pill">Top Global Honor & Rank</span></span>
+                    <span class="honor-pill reveal" data-reveal="down"><i class="fa-solid fa-medal" aria-hidden="true"></i> <span data-i18n="achieve_pill">Top Global Honor & Rank</span></span>
                 </div>
 
                 <div class="achievements">
-                    <article class="card achievement achievement-featured reveal">
+                    <article class="card achievement achievement-featured reveal" data-reveal="left">
                         <span class="icon-box tint-amber" aria-hidden="true"><i class="fa-brands fa-aws"></i></span>
                         <div>
                             <div class="achievement-meta" data-i18n="htb_meta">Hack The Box Badge · Earned 04 Apr 2026</div>
@@ -427,7 +429,7 @@
                         </div>
                     </article>
 
-                    <article class="card achievement reveal">
+                    <article class="card achievement reveal" data-reveal="right">
                         <span class="icon-box tint-sky" aria-hidden="true"><i class="fa-solid fa-trophy"></i></span>
                         <div>
                             <div class="achievement-meta" data-i18n="icpc_meta">Competitive Programming · 13 Dec 2020</div>
@@ -449,7 +451,7 @@
                 </div>
 
                 <div class="contact-grid">
-                    <div class="terminal reveal">
+                    <div class="terminal reveal" data-reveal="left">
                         <div class="terminal-bar">
                             <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
                             <span class="terminal-title">jafarov007@sec-lab:~</span>
@@ -473,23 +475,23 @@
                         </form>
                     </div>
 
-                    <div class="contact-list reveal">
-                        <a class="contact-item" href="mailto:jafarovabdul012@gmail.com">
+                    <div class="contact-list">
+                        <a class="contact-item reveal" data-reveal="right" href="mailto:jafarovabdul012@gmail.com">
                             <span class="icon-box tint-rose" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
                             <span class="meta"><span class="k" data-i18n="lbl_email">Email Address</span><span class="v">jafarovabdul012@gmail.com</span></span>
                             <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
                         </a>
-                        <a class="contact-item" href="https://github.com/jafarov007" target="_blank" rel="noopener">
+                        <a class="contact-item reveal" data-reveal="right" href="https://github.com/jafarov007" target="_blank" rel="noopener">
                             <span class="icon-box" aria-hidden="true" style="color: var(--text)"><i class="fa-brands fa-github"></i></span>
                             <span class="meta"><span class="k">GitHub</span><span class="v">github.com/jafarov007</span></span>
                             <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
                         </a>
-                        <a class="contact-item" href="https://tr.linkedin.com/in/abdul-jafarov-4123b537a" target="_blank" rel="noopener">
+                        <a class="contact-item reveal" data-reveal="right" href="https://tr.linkedin.com/in/abdul-jafarov-4123b537a" target="_blank" rel="noopener">
                             <span class="icon-box tint-sky" aria-hidden="true"><i class="fa-brands fa-linkedin"></i></span>
                             <span class="meta"><span class="k">LinkedIn</span><span class="v">linkedin.com/in/abdul-jafarov</span></span>
                             <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
                         </a>
-                        <a class="contact-item" href="https://profile.hackthebox.com/profile/019d212c-c348-7008-9069-35beb7cd9b38" target="_blank" rel="noopener">
+                        <a class="contact-item reveal" data-reveal="right" href="https://profile.hackthebox.com/profile/019d212c-c348-7008-9069-35beb7cd9b38" target="_blank" rel="noopener">
                             <span class="icon-box tint-emerald" aria-hidden="true"><i class="fa-solid fa-cube"></i></span>
                             <span class="meta"><span class="k">Hack The Box</span><span class="v">HTB Profile</span></span>
                             <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>

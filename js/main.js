@@ -404,6 +404,11 @@
         header.classList.toggle('is-scrolled', y > 8);
         const max = document.documentElement.scrollHeight - window.innerHeight;
         progress.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
+        // Above the first section: no nav item is active
+        const first = document.getElementById('about');
+        if (first && y + window.innerHeight * 0.5 < first.offsetTop) {
+            document.querySelectorAll('.nav a.is-active').forEach(a => { a.classList.remove('is-active'); a.removeAttribute('aria-current'); });
+        }
         ticking = false;
     }
     window.addEventListener('scroll', () => {
@@ -447,23 +452,103 @@
     }
 
     // ==========================================
-    // 6. REVEAL ON SCROLL
+    // 6. SCROLL ANIMATIONS
     // ==========================================
-    const revealEls = document.querySelectorAll('.reveal');
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-        revealEls.forEach(el => el.classList.add('is-visible'));
+    const revealEls = [...document.querySelectorAll('.reveal')];
+    const sectionHeads = [...document.querySelectorAll('.section-head')];
+    const canAnimate = !prefersReducedMotion && 'IntersectionObserver' in window;
+
+    // Stagger index among sibling .reveal elements (grid cards, pillars, list items)
+    revealEls.forEach(el => {
+        const sibs = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
+        if (sibs.length > 1) el.style.setProperty('--d', `${Math.min(sibs.indexOf(el), 5) * 110}ms`);
+    });
+
+    function show(el) {
+        if (el.classList.contains('is-visible')) return;
+        el.classList.add('is-visible');
+        if (el.matches('.stats')) countUp(el);
+        const done = e => {
+            if (e.target !== el || e.propertyName !== 'transform') return;
+            el.classList.add('is-done');
+            el.removeEventListener('transitionend', done);
+        };
+        el.addEventListener('transitionend', done);
+    }
+    function hide(el) {
+        el.classList.remove('is-visible', 'is-done');
+    }
+
+    if (!canAnimate) {
+        revealEls.concat(sectionHeads).forEach(el => el.classList.add('is-visible', 'is-done'));
     } else {
         const io = new IntersectionObserver(entries => {
             entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
                 const el = entry.target;
-                const siblings = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
-                el.style.transitionDelay = `${Math.min(siblings.indexOf(el), 4) * 70}ms`;
-                el.classList.add('is-visible');
-                io.unobserve(el);
+                if (entry.isIntersecting) show(el);
+                // Replay: reset only when the element drops back below the viewport (scrolling up),
+                // so content above the reader never flickers.
+                else if (entry.boundingClientRect.top > window.innerHeight) hide(el);
             });
-        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-        revealEls.forEach(el => io.observe(el));
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+        revealEls.concat(sectionHeads).forEach(el => io.observe(el));
+    }
+
+    // Count-up numbers in the stats strip
+    function countUp(root) {
+        root.querySelectorAll('.num[data-count]').forEach(el => {
+            const target = parseFloat(el.dataset.count);
+            const decimals = parseInt(el.dataset.decimals || '0', 10);
+            if (!canAnimate) { el.textContent = target.toFixed(decimals); return; }
+            const dur = 1600, t0 = performance.now();
+            const tick = now => {
+                const p = Math.min((now - t0) / dur, 1);
+                const eased = 1 - Math.pow(1 - p, 4);
+                el.textContent = (target * eased).toFixed(decimals);
+                if (p < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+        });
+    }
+
+    // Scroll-linked effects: hero parallax + timeline drawing
+    const heroCopy = document.querySelector('.hero-copy');
+    const portraitWrap = document.querySelector('.portrait-wrap');
+    const timeline = document.querySelector('.timeline');
+    const desktop = window.matchMedia('(min-width: 901px)');
+
+    function scrollEffects() {
+        const y = window.scrollY, vh = window.innerHeight;
+        if (canAnimate && desktop.matches && y < vh * 1.2) {
+            const k = Math.min(y / vh, 1);
+            heroCopy.style.transform = `translate3d(0, ${y * 0.18}px, 0)`;
+            heroCopy.style.opacity = String(1 - k * 0.9);
+            portraitWrap.style.transform = `translate3d(0, ${y * 0.08}px, 0) scale(${1 - k * 0.06})`;
+        } else if (!desktop.matches) {
+            heroCopy.style.transform = portraitWrap.style.transform = heroCopy.style.opacity = '';
+        }
+        if (timeline) {
+            const r = timeline.getBoundingClientRect();
+            const p = canAnimate ? (vh * 0.75 - r.top) / r.height : 1;
+            timeline.style.setProperty('--tl', Math.max(0, Math.min(p, 1)).toFixed(3));
+        }
+    }
+    let fxTicking = false;
+    window.addEventListener('scroll', () => {
+        if (!fxTicking) { requestAnimationFrame(() => { scrollEffects(); fxTicking = false; }); fxTicking = true; }
+    }, { passive: true });
+    window.addEventListener('resize', scrollEffects);
+    scrollEffects();
+
+    // Pointer-following spotlight on light cards (fine pointers only)
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('.card, .pillar').forEach(card => {
+            card.addEventListener('pointermove', e => {
+                const r = card.getBoundingClientRect();
+                card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+                card.style.setProperty('--my', `${e.clientY - r.top}px`);
+            });
+        });
     }
 
     // ==========================================

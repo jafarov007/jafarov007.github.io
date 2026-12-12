@@ -64,6 +64,7 @@ body {
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
 }
+main { overflow-x: clip; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
@@ -311,7 +312,7 @@ ul { list-style: none; }
     transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
 .card:hover { border-color: var(--border-strong); }
-.card-interactive:hover { transform: translateY(-3px); border-color: var(--accent-line); }
+.card-interactive:hover { border-color: var(--accent-line); }
 
 .icon-box {
     width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center; font-size: 18px;
@@ -511,15 +512,120 @@ ul { list-style: none; }
 .back-top:hover { color: var(--accent); }
 
 /* ---------- Reveal ---------- */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity 700ms var(--ease), transform 700ms var(--ease); }
-.reveal.is-visible { opacity: 1; transform: none; }
-.no-js .reveal { opacity: 1; transform: none; }
 
 /* ---------- Scrollbar ---------- */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: #232B37; border-radius: 10px; border: 2px solid var(--bg); }
 ::-webkit-scrollbar-thumb:hover { background: #2F3A49; }
+
+/* ==========================================================================
+   LIGHT "PAPER" CARDS ON DARK
+   Variables are re-scoped inside light surfaces so every child rule adapts.
+   ========================================================================== */
+.card, .pillar {
+    --text: #0B1220;
+    --text-2: #3A4556;
+    --text-3: #5A6577;
+    --border: rgba(15, 23, 42, 0.09);
+    --border-strong: rgba(15, 23, 42, 0.16);
+    --surface-2: #E8EDF3;
+    --accent: #0E7490;
+    --accent-strong: #0891B2;
+    --accent-soft: rgba(14, 116, 144, 0.08);
+    --accent-line: rgba(14, 116, 144, 0.38);
+    --rose: #BE123C;
+    --emerald: #047857;
+    --amber: #B45309;
+    --sky: #0369A1;
+    color: var(--text-2);
+    background: linear-gradient(180deg, #FAFBFD 0%, #F1F4F8 100%);
+    border-color: rgba(255, 255, 255, 0.06);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 1px 2px rgba(0, 0, 0, 0.25),
+        0 24px 48px -28px rgba(0, 0, 0, 0.9);
+    isolation: isolate;
+    overflow: hidden;
+}
+.card:hover { border-color: rgba(255, 255, 255, 0.12); }
+.card-interactive:hover, .pillar:hover {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 0 0 1px rgba(34, 211, 238, 0.55),
+        0 30px 60px -24px rgba(34, 211, 238, 0.35),
+        0 24px 48px -28px rgba(0, 0, 0, 0.9);
+}
+.card .btn-primary { color: #fff; box-shadow: 0 10px 24px -12px rgba(14, 116, 144, 0.8); }
+.card .btn-primary:hover { background: #155E75; }
+.card .btn-ghost { background: #fff; }
+.card .tag { background: #fff; }
+.card .kind-badge { background: #fff; }
+.achievement-featured {
+    background: linear-gradient(135deg, #FFF6E5 0%, #F7F4EC 30%, #F1F4F8 70%);
+    border-color: rgba(180, 83, 9, 0.25);
+}
+.timeline-item .icon-box { background: var(--bg-elev); }
+
+/* Spotlight that follows the pointer (desktop only, set by JS) */
+.card::before, .pillar::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(34, 211, 238, 0.16), transparent 60%);
+    opacity: 0; transition: opacity 300ms var(--ease);
+}
+.card:hover::before, .pillar:hover::before { opacity: 1; }
+.pillar { position: relative; }
+
+/* ==========================================================================
+   SCROLL ANIMATIONS
+   .reveal + data-reveal="up|down|left|right|zoom|flip|tilt-left|tilt-right"
+   ========================================================================== */
+.reveal {
+    opacity: 0;
+    transition:
+        opacity 800ms var(--ease) var(--d, 0ms),
+        transform 1000ms var(--ease) var(--d, 0ms),
+        filter 800ms var(--ease) var(--d, 0ms),
+        clip-path 1000ms var(--ease) var(--d, 0ms),
+        box-shadow var(--dur) var(--ease),
+        border-color var(--dur) var(--ease);
+    will-change: transform, opacity;
+}
+.reveal, .reveal[data-reveal="up"] { transform: translate3d(0, 48px, 0); }
+.reveal[data-reveal="down"]       { transform: translate3d(0, -72px, 0); }
+.reveal[data-reveal="left"]       { transform: translate3d(-90px, 0, 0); }
+.reveal[data-reveal="right"]      { transform: translate3d(90px, 0, 0); }
+.reveal[data-reveal="zoom"]       { transform: scale(0.86); filter: blur(8px); }
+.reveal[data-reveal="flip"]       { transform: perspective(1200px) rotateX(-28deg) translate3d(0, -40px, 0); transform-origin: 50% 0%; }
+.reveal[data-reveal="tilt-left"]  { transform: perspective(1200px) rotateY(16deg) translate3d(-70px, 0, 0); transform-origin: 0% 50%; }
+.reveal[data-reveal="tilt-right"] { transform: perspective(1200px) rotateY(-16deg) translate3d(70px, 0, 0); transform-origin: 100% 50%; }
+.reveal[data-reveal="fade"]       { transform: none; }
+.reveal.is-visible { opacity: 1; transform: none; filter: none; }
+/* After the entrance finishes, hover lifts work normally */
+.reveal.is-done { transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease), opacity var(--dur); }
+.card-interactive.is-done:hover, .pillar.is-done:hover { transform: translateY(-6px); }
+.no-js .reveal { opacity: 1; transform: none; filter: none; }
+
+/* Section heads: eyebrow line draws, title wipes up */
+.section-head .eyebrow::before { width: 0; transition: width 900ms var(--ease) 200ms; }
+.section-head.is-visible .eyebrow::before { width: 28px; }
+.section-head .section-title { clip-path: inset(0 0 100% 0); transform: translateY(24px); transition: clip-path 1000ms var(--ease) 120ms, transform 1000ms var(--ease) 120ms; }
+.section-head.is-visible .section-title { clip-path: inset(0 0 -20% 0); transform: none; }
+.no-js .section-head .section-title { clip-path: none; transform: none; }
+
+/* Timeline draws as you scroll */
+.timeline::before { transform-origin: top; transform: scaleY(var(--tl, 0)); background: linear-gradient(var(--accent), var(--sky) 60%, rgba(56, 189, 248, 0.15)); width: 2px; left: 21px; }
+
+/* Hero parallax wrappers */
+.hero-copy, .portrait-wrap { will-change: transform, opacity; }
+.portrait-wrap { display: flex; justify-content: flex-end; }
+
+/* Floating badge on portrait */
+.portrait-badge { animation: float 5s ease-in-out infinite; }
+@keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+
+/* Stat numbers */
+.stat .num { font-variant-numeric: tabular-nums; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
@@ -532,7 +638,8 @@ ul { list-style: none; }
     .section { padding: 88px 0; }
     .hero { padding-top: calc(var(--header-h) + 48px); }
     .hero-grid { grid-template-columns: 1fr; gap: 56px; }
-    .portrait { justify-self: center; max-width: 380px; order: -1; }
+    .portrait { max-width: 380px; }
+    .portrait-wrap { order: -1; justify-content: center; }
     .portrait-card { left: -12px; }
     .portrait-badge { right: -8px; }
     .stats { grid-template-columns: repeat(2, 1fr); margin-top: 64px; }
@@ -571,7 +678,8 @@ ul { list-style: none; }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-    .reveal { opacity: 1; transform: none; }
+    .reveal, .reveal * { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
+    .timeline::before { transform: none !important; }
     .caret { animation: none; }
 }
 
