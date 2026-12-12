@@ -487,11 +487,12 @@
     const revealEls = [...document.querySelectorAll('.reveal')];
     const sectionHeads = [...document.querySelectorAll('.section-head')];
     const canAnimate = !prefersReducedMotion && 'IntersectionObserver' in window;
+    const isTouch = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
 
     // Stagger index among sibling .reveal elements (grid cards, pillars, list items)
     revealEls.forEach(el => {
         const sibs = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
-        if (sibs.length > 1) el.style.setProperty('--d', `${Math.min(sibs.indexOf(el), 5) * 110}ms`);
+        if (sibs.length > 1) el.style.setProperty('--d', isTouch ? `${Math.min(sibs.indexOf(el), 1) * 60}ms` : `${Math.min(sibs.indexOf(el), 5) * 110}ms`);
     });
 
     function show(el) {
@@ -520,7 +521,10 @@
                 // so content above the reader never flickers.
                 else if (entry.boundingClientRect.top > window.innerHeight) hide(el);
             });
-        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+        }, isTouch
+            // Phones: start while the element is still ~35% of a screen below the fold
+            ? { rootMargin: '0px 0px 35% 0px', threshold: 0 }
+            : { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
         revealEls.concat(sectionHeads).forEach(el => io.observe(el));
     }
 
