@@ -115,9 +115,9 @@
             proj_flowise_link_db: "Rapid7 VeDB",
             proj_flowise_link_blog: "Rapid7 Release Wrap-Up",
 
-            proj_badge_lab: "Cyber Security Lab",
-            proj_lab_title: "JafarovSecLab — Interactive Exploitation Suite",
-            proj_lab_desc: "Comprehensive multi-scenario laboratory featuring XSS, IDOR, SSRF, SSTI, and privilege escalation vectors.",
+            proj_badge_proxy: "Open Source Tool · Rust",
+            proj_proxy_title: "AJProxy — HTTP/HTTPS Interception Proxy & Pentest Workbench",
+            proj_proxy_desc: "High-performance interception proxy written from the ground up in Rust: native TLS interception, live request editing, Intruder fuzzing engine (Sniper, Battering Ram, Pitchfork, Cluster Bomb), RFC 6455 WebSocket suite, Repeater, Decoder and Comparer.",
 
             sec_contact_title: "Interactive Terminal & Contact",
             contact_sub: "Reach out by email or social profiles — or explore the interactive terminal below.",
@@ -212,9 +212,9 @@
             proj_flowise_link_db: "Rapid7 VeDB",
             proj_flowise_link_blog: "Rapid7 Release Wrap-Up",
 
-            proj_badge_lab: "Siber Güvenlik Laboratuvarı",
-            proj_lab_title: "JafarovSecLab — İnteraktif Zafiyet Laboratuvarı",
-            proj_lab_desc: "XSS, IDOR, SSRF, SSTI ve diğer web zafiyet senaryolarını içeren çok modüllü güvenlik laboratuvarı.",
+            proj_badge_proxy: "Açık Kaynak Araç · Rust",
+            proj_proxy_title: "AJProxy — HTTP/HTTPS Yakalama Proxy'si & Sızma Testi Çalışma Ortamı",
+            proj_proxy_desc: "Sıfırdan Rust ile yazılmış yüksek performanslı yakalama proxy'si: yerel TLS yakalama, canlı istek düzenleme, Intruder fuzzing motoru (Sniper, Battering Ram, Pitchfork, Cluster Bomb), RFC 6455 WebSocket paketi, Repeater, Decoder ve Comparer.",
 
             sec_contact_title: "İnteraktif Terminal & İletişim",
             contact_sub: "E-posta veya sosyal profiller üzerinden ulaşın — ya da aşağıdaki interaktif terminali keşfedin.",
@@ -309,9 +309,9 @@
             proj_flowise_link_db: "Rapid7 VeDB",
             proj_flowise_link_blog: "Rapid7 Release Wrap-Up",
 
-            proj_badge_lab: "Kibertəhlükəsizlik Laboratoriyası",
-            proj_lab_title: "JafarovSecLab — İnteraktiv Zəiflik Laboratoriyası",
-            proj_lab_desc: "XSS, IDOR, SSRF, SSTI və digər təhlükəsizlik ssenarilərini ehtiva edən çoxmodullu laboratoriya.",
+            proj_badge_proxy: "Açıq Mənbə Alət · Rust",
+            proj_proxy_title: "AJProxy — HTTP/HTTPS Ələ Keçirmə Proksisi & Pentest Mühiti",
+            proj_proxy_desc: "Sıfırdan Rust ilə yazılmış yüksək performanslı ələ keçirmə proksisi: yerli TLS ələ keçirmə, canlı sorğu redaktəsi, Intruder fuzzing mühərriki (Sniper, Battering Ram, Pitchfork, Cluster Bomb), RFC 6455 WebSocket paketi, Repeater, Decoder və Comparer.",
 
             sec_contact_title: "İnteraktiv Terminal & Əlaqə",
             contact_sub: "E-poçt və ya sosial profillər vasitəsilə əlaqə saxlayın — və ya aşağıdakı interaktiv terminalı kəşf edin.",
@@ -520,7 +520,8 @@
             line('t-head', 'Academic Publications & Exploits:'),
             line('', '1. Graphormer and CodeBERT-Based Hybrid Vulnerability Detection (Int. Conference)'),
             line('', '2. VuldGemma: An Explainable Multi-Modal Approach for Software Vulnerability Detection'),
-            line('', '3. Metasploit Framework: Flowise RCE Module (Pull Request #21616) — ', link('https://github.com/rapid7/metasploit-framework/pull/21616', 'PR #21616'))
+            line('', '3. Metasploit Framework: Flowise RCE Module (Pull Request #21616) — ', link('https://github.com/rapid7/metasploit-framework/pull/21616', 'PR #21616')),
+            line('', '4. AJProxy: HTTP/HTTPS interception proxy & pentest workbench in Rust — ', link('https://github.com/jafarov007/AJProxy', 'github.com/jafarov007/AJProxy'))
         ],
         contact: () => [
             line('', '- Email: ', link('mailto:jafarovabdul012@gmail.com', 'jafarovabdul012@gmail.com')),
