@@ -646,9 +646,9 @@ ul { list-style: none; }
 .code-field {
     position: absolute; inset: 0; z-index: 1;
     display: flex; justify-content: space-between; gap: 32px; padding: 0 2vw;
-    opacity: 0.11;
-    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.7) 9%, rgba(0, 0, 0, 0.18) 30%, rgba(0, 0, 0, 0.18) 66%, #000 88%, #000 100%);
-            mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.7) 9%, rgba(0, 0, 0, 0.18) 30%, rgba(0, 0, 0, 0.18) 66%, #000 88%, #000 100%);
+    opacity: 0.16;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.7) 9%, rgba(0, 0, 0, 0.26) 30%, rgba(0, 0, 0, 0.26) 66%, #000 88%, #000 100%);
+            mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.7) 9%, rgba(0, 0, 0, 0.26) 30%, rgba(0, 0, 0, 0.26) 66%, #000 88%, #000 100%);
 }
 .code-col {
     flex: 0 0 auto; width: 340px; overflow: hidden;
@@ -667,7 +667,7 @@ ul { list-style: none; }
 .code-track .f { color: #7DD3FC; }
 .code-track .n { color: #F472B6; }
 .code-track .file { color: #34D399; }
-@media (max-width: 900px) { .code-field { opacity: 0.07; } .code-col { width: 260px; } .code-track { font-size: 11px; } }
+@media (max-width: 900px) { .code-field { opacity: 0.1; } .code-col { width: 260px; } .code-track { font-size: 11px; } }
 
 .date-badge.is-current { color: var(--emerald); border-color: rgba(4, 120, 87, 0.3); background: rgba(4, 120, 87, 0.07); display: inline-flex; align-items: center; gap: 8px; }
 .date-badge.is-current::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.18); }

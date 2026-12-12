@@ -89,7 +89,11 @@
             exp_emb_title: "Embedded Systems & Hardware",
             exp_emb_desc: "C/C++, Rust, microcontrollers, low-level memory security, and firmware reverse engineering.",
             exp_py_title: "Python & System Automation",
-            exp_py_desc: "Automated security scanners, lab scenario development, custom CLI tools, data analysis scripts.",
+            exp_py_desc: "Automated security scanners, lab scenario development, custom CLI tools, web applications with Django and data analysis scripts.",
+            exp_cv_title: "Computer Vision, Audio & Data",
+            exp_cv_desc: "Image and video analysis, audio signal processing and data analysis pipelines — object detection, person re-identification, OCR and anomaly detection models.",
+            exp_iot_title: "IoT & Embedded Electronics",
+            exp_iot_desc: "Working with Raspberry Pi, Arduino and ESP platforms — sensor integration and building embedded projects end to end.",
 
             sec_achieve_title: "Achievements & Certifications",
             achieve_pill: "Top Global Honor & Rank",
@@ -192,7 +196,11 @@
             exp_emb_title: "Gömülü Sistemler & Donanım",
             exp_emb_desc: "C/C++, Rust, mikrodenetleyiciler, düşük seviyeli bellek güvenliği ve firmware tersine mühendisliği.",
             exp_py_title: "Python & Sistem Otomasyonu",
-            exp_py_desc: "Otomatik güvenlik tarayıcıları, laboratuvar senaryosu geliştirme, özel CLI araçları, veri analizi betikleri.",
+            exp_py_desc: "Otomatik güvenlik tarayıcıları, laboratuvar senaryosu geliştirme, özel CLI araçları, Django ile web uygulamaları ve veri analizi betikleri.",
+            exp_cv_title: "Görüntü, Ses & Veri İşleme",
+            exp_cv_desc: "Görüntü ve video analizi, ses sinyali işleme ve veri analizi akışları — nesne tespiti, kişi yeniden tanıma, OCR ve anomali tespiti modelleri.",
+            exp_iot_title: "IoT & Gömülü Elektronik",
+            exp_iot_desc: "Raspberry Pi, Arduino ve ESP platformlarıyla çalışma, sensör entegrasyonu ve gömülü projelerin uçtan uca kurulumu.",
 
             sec_achieve_title: "Başarılar & Sertifikalar",
             achieve_pill: "Küresel Derece & Sıralama",
@@ -295,7 +303,11 @@
             exp_emb_title: "Daxili Sistemlər & Avadanlıq",
             exp_emb_desc: "C/C++, Rust, mikrokontrollerlər, aşağı səviyyəli yaddaş təhlükəsizliyi və proqram təminatının tərs mühəndisliyi.",
             exp_py_title: "Python & Sistem Avtomatlaşdırılması",
-            exp_py_desc: "Avtomatlaşdırılmış təhlükəsizlik skanerləri, laboratoriya ssenariləri, xüsusi CLI alətləri, məlumat analizi skriptləri.",
+            exp_py_desc: "Avtomatlaşdırılmış təhlükəsizlik skanerləri, laboratoriya ssenariləri, xüsusi CLI alətləri, Django ilə veb tətbiqlər və məlumat analizi skriptləri.",
+            exp_cv_title: "Görüntü, Səs & Məlumat Emalı",
+            exp_cv_desc: "Görüntü və video analizi, səs siqnalının emalı və məlumat analizi axınları — obyekt aşkarlama, şəxsin yenidən tanınması, OCR və anomaliya aşkarlama modelləri.",
+            exp_iot_title: "IoT & Quraşdırılmış Elektronika",
+            exp_iot_desc: "Raspberry Pi, Arduino və ESP platformaları ilə iş, sensor inteqrasiyası və quraşdırılmış layihələrin başdan-sona qurulması.",
 
             sec_achieve_title: "Uğurlar & Sertifikatlar",
             achieve_pill: "Qlobal Fərqlənmə & Reytinq",
@@ -783,6 +795,7 @@ pub fn decode(input: &str) -> Result<Vec<u8>, String> {
             line('', h('span', { class: 't-accent' }, '[AI / Deep Learning] '), 'PyTorch, Graph Neural Networks (Graphormer, GNNs), CodeBERT, Gemma, Multi-Modal Learning'),
             line('', h('span', { class: 't-accent' }, '[Cybersecurity] '), 'Vulnerability Research, Exploit Development, Metasploit Framework (PR #21616), Pen Testing'),
             line('', h('span', { class: 't-accent' }, '[Embedded Systems] '), 'Raspberry Pi, Arduino, Microcontrollers, Firmware Dev (C/C++, Rust), Hardware Security'),
+            line('', h('span', { class: 't-accent' }, '[Vision / Audio / Data] '), 'Image & video analysis, audio processing, OCR, anomaly detection'),
             line('', h('span', { class: 't-accent' }, '[Languages] '), 'Python, C/C++, Rust, JavaScript (JS), PHP, Bash/Shell, SQL')
         ],
         publications: () => [
