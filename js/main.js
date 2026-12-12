@@ -132,9 +132,9 @@
             sec_contact_title: "Interactive Terminal & Contact",
             contact_sub: "Reach out by email or social profiles — or explore the interactive terminal below.",
             lbl_email: "Email Address",
-            term_welcome: "Type 'help' or 'contact' to interact with JafarovSecLab Terminal CLI.",
-            term_prompt_hint: "Commands: help | whoami | skills | htb | publications | contact | clear",
-            term_placeholder: "type a command (e.g. help, skills)...",
+            term_welcome: "Welcome to sec-lab. Type 'help' to see commands, or try 'neofetch', 'ls' and 'cat about.txt'.",
+            term_prompt_hint: "Tip: Tab completes, ↑/↓ browse history, 'goto research' scrolls the page, 'lang tr' switches language.",
+            term_placeholder: "type a command (e.g. help, neofetch, ls)...",
 
             footer_copy: "© 2026 Abdul Jafarov. Engineered for GitHub Pages.",
             footer_top: "Back to top"
@@ -239,9 +239,9 @@
             sec_contact_title: "İnteraktif Terminal & İletişim",
             contact_sub: "E-posta veya sosyal profiller üzerinden ulaşın — ya da aşağıdaki interaktif terminali keşfedin.",
             lbl_email: "E-posta Adresi",
-            term_welcome: "JafarovSecLab Terminal CLI ile etkileşim için 'help' veya 'contact' yazın.",
-            term_prompt_hint: "Komutlar: help | whoami | skills | htb | publications | contact | clear",
-            term_placeholder: "bir komut yazın (örn. help, skills)...",
+            term_welcome: "sec-lab'a hoş geldiniz. Komutları görmek için 'help' yazın ya da 'neofetch', 'ls' ve 'cat about.txt' deneyin.",
+            term_prompt_hint: "İpucu: Tab tamamlar, ↑/↓ geçmişte gezer, 'goto research' sayfayı kaydırır, 'lang en' dili değiştirir.",
+            term_placeholder: "bir komut yazın (örn. help, neofetch, ls)...",
 
             footer_copy: "© 2026 Abdul Jafarov. GitHub Pages için tasarlandı.",
             footer_top: "Başa dön"
@@ -346,9 +346,9 @@
             sec_contact_title: "İnteraktiv Terminal & Əlaqə",
             contact_sub: "E-poçt və ya sosial profillər vasitəsilə əlaqə saxlayın — və ya aşağıdakı interaktiv terminalı kəşf edin.",
             lbl_email: "E-poçt Ünvanı",
-            term_welcome: "Əlaqə üçün 'help' və ya 'contact' daxil edin.",
-            term_prompt_hint: "Əmrlər: help | whoami | skills | htb | publications | contact | clear",
-            term_placeholder: "əmr daxil edin (məs. help, skills)...",
+            term_welcome: "sec-lab-a xoş gəlmisiniz. Əmrləri görmək üçün 'help' yazın və ya 'neofetch', 'ls' və 'cat about.txt' sınayın.",
+            term_prompt_hint: "İpucu: Tab tamamlayır, ↑/↓ tarixçədə gəzir, 'goto research' səhifəni sürüşdürür, 'lang en' dili dəyişir.",
+            term_placeholder: "əmr daxil edin (məs. help, neofetch, ls)...",
 
             footer_copy: "© 2026 Abdul Jafarov. GitHub Pages üçün dizayn edilib.",
             footer_top: "Yuxarı qayıt"
@@ -752,107 +752,419 @@ pub fn decode(input: &str) -> Result<Vec<u8>, String> {
     lastCols = Math.max(2, Math.min(5, Math.floor(window.innerWidth / 360)));
 
     // ==========================================
-    // 7. INTERACTIVE TERMINAL
+    // 7. INTERACTIVE TERMINAL — a tiny shell with a virtual filesystem
     // ==========================================
     const termOut = document.getElementById('terminal-output');
     const termForm = document.getElementById('terminal-form');
     const termInput = document.getElementById('terminal-input');
+    const promptLong = document.querySelector('.terminal-form label .long');
+    const promptShort = document.querySelector('.terminal-form label .short');
+    const termTitle = document.querySelector('.terminal-title');
 
-    // Tiny DOM helper: h('div', {class: 'x'}, 'text', childNode, ...)
+    // ---- DOM helpers (no innerHTML anywhere: user input is always text) ----
     function h(tag, attrs, ...children) {
         const el = document.createElement(tag);
         Object.entries(attrs || {}).forEach(([k, v]) => {
             if (k === 'class') el.className = v; else el.setAttribute(k, v);
         });
-        children.flat().forEach(c => el.append(c instanceof Node ? c : document.createTextNode(String(c))));
+        children.flat(Infinity).forEach(c => el.append(c instanceof Node ? c : document.createTextNode(String(c))));
         return el;
     }
-    const link = (href, text) => h('a', { href, target: href.startsWith('http') ? '_blank' : '_self', rel: 'noopener' }, text || href);
+    const link = (href, text) => h('a', { href, target: href.startsWith('http') ? '_blank' : '_self', rel: 'noopener' }, text || href.replace(/^mailto:/, ''));
     const line = (cls, ...c) => h('div', { class: 't-line ' + (cls || '') }, ...c);
+    const span = (cls, text) => h('span', { class: cls }, text);
+    // Clickable command: runs itself when clicked
+    const cmdLink = (text, run_ = text) => {
+        const b = h('button', { type: 'button', class: 't-cmdlink' }, text);
+        b.addEventListener('click', () => { run(run_); termInput.focus({ preventScroll: true }); });
+        return b;
+    };
+    // Turn URLs and e-mail addresses inside plain text into links
+    function linkify(text) {
+        const frag = document.createDocumentFragment();
+        const re = /(https?:\/\/[^\s)]+|[\w.+-]+@[\w-]+\.[\w.]+)/g;
+        let last = 0, m;
+        while ((m = re.exec(text))) {
+            frag.append(text.slice(last, m.index));
+            frag.append(m[0].includes('@') && !m[0].startsWith('http') ? link('mailto:' + m[0], m[0]) : link(m[0]));
+            last = re.lastIndex;
+        }
+        frag.append(text.slice(last));
+        return frag;
+    }
+    const textBlock = (text, cls) => text.split('\n').map(l => line(cls || '', linkify(l)));
 
-    const HTB_URL = 'https://profile.hackthebox.com/profile/019d212c-c348-7008-9069-35beb7cd9b38';
+    // ---- Shared facts ----
+    const URLS = {
+        github: 'https://github.com/jafarov007',
+        linkedin: 'https://tr.linkedin.com/in/abdul-jafarov-4123b537a',
+        htb: 'https://profile.hackthebox.com/profile/019d212c-c348-7008-9069-35beb7cd9b38',
+        badge: 'https://labs.hackthebox.com/achievement/badge/3304698/163',
+        email: 'mailto:jafarovabdul012@gmail.com',
+        ajproxy: 'https://github.com/jafarov007/AJProxy',
+        vuldgemma: 'https://github.com/jafarov007/VuldGemma',
+        metasploit: 'https://github.com/rapid7/metasploit-framework/pull/21616',
+        rapid7: 'https://www.rapid7.com/db/modules/exploit/multi/http/flowise_mcp_rce/'
+    };
+    const EMAIL = 'jafarovabdul012@gmail.com';
+    const SECTIONS = { top: 'hero', about: 'about', education: 'education', expertise: 'expertise', research: 'research', projects: 'research', achievements: 'achievements', contact: 'contact' };
 
+    // ---- Virtual filesystem ----
+    const FILES = {
+        'about.txt':
+`Abdul Jafarov (Əbdül Cəfərov)
+AI & Cyber Security Researcher · PhD Student in Computer Engineering · Hacker
+
+Passionate AI and Cybersecurity Engineer focused on developing explainable deep
+learning models for software vulnerability detection, automated exploit analysis,
+and hardware security. Blending academic research with hands-on offensive security.`,
+        'education.md':
+`# Education
+- PhD in Computer Engineering ........ Düzce University ............ 2026 - present
+- MSc in Computer Engineering ........ Düzce University ............ 2024 - 2026
+    GNNs, Transformers (CodeBERT, Gemma), multi-modal AI for vulnerability detection
+- BSc in Information Technology ...... Nakhchivan State University .. 2020 - 2024`,
+        'skills.json':
+`{
+  "ai_deep_learning": ["PyTorch", "GNNs", "Graphormer", "CodeBERT", "Gemma", "Transformers", "XAI"],
+  "cyber_security":   ["Penetration Testing", "Exploit Development", "Metasploit", "Burp Suite", "HTB"],
+  "vision_audio_data":["Image & Video Analysis", "Audio Processing", "OCR", "Anomaly Detection"],
+  "embedded_iot":     ["C/C++", "Rust", "ARM", "Raspberry Pi", "Arduino", "ESP32", "Firmware"],
+  "automation":       ["Python 3", "Django", "Bash", "Docker"],
+  "languages":        ["Python", "C/C++", "Rust", "JavaScript", "PHP", "Bash", "SQL"]
+}`,
+        'achievements.log':
+`[2026-04-04] Hack The Box · Respected by AWS — AWS Fortress completed (top 0.04% of users)
+             verify: https://labs.hackthebox.com/achievement/badge/3304698/163
+[2020-12-13] ICPC Northern Eurasia Finals (NERC 2020) — Honorable Mention`,
+        'contact.vcf':
+`BEGIN:VCARD
+FN:Abdul Jafarov
+TITLE:AI & Cyber Security Researcher
+EMAIL:jafarovabdul012@gmail.com
+URL:https://github.com/jafarov007
+URL:https://tr.linkedin.com/in/abdul-jafarov-4123b537a
+URL:https://profile.hackthebox.com/profile/019d212c-c348-7008-9069-35beb7cd9b38
+END:VCARD`,
+        'projects/ajproxy.md':
+`# AJProxy — HTTP/HTTPS interception proxy & pentest workbench (Rust)
+High-performance interception proxy written from the ground up in Rust (~7,500+ LOC):
+native TLS interception, live request editing, Intruder fuzzing engine
+(Sniper · Battering Ram · Pitchfork · Cluster Bomb), RFC 6455 WebSocket suite,
+Repeater, Decoder and Comparer.
+source: https://github.com/jafarov007/AJProxy`,
+        'projects/metasploit-flowise.md':
+`# Flowise RCE Module & Session Security — Metasploit PR #21616
+Official Metasploit Framework exploit module targeting authenticated RCE and
+session security bypass vectors.
+pull request: https://github.com/rapid7/metasploit-framework/pull/21616
+rapid7 db:    https://www.rapid7.com/db/modules/exploit/multi/http/flowise_mcp_rce/`,
+        'publications/graphormer-codebert.md':
+`# Graphormer and CodeBERT-Based Hybrid Vulnerability Detection
+[International Conference · Peer Reviewed]
+Hybrid model leveraging Graphormer structure-aware embeddings and CodeBERT token
+semantics to detect deep security flaws in source code.`,
+        'publications/vuldgemma.md':
+`# VuldGemma: An Explainable Multi-Modal Approach for Software Vulnerability Detection
+[Research Paper]
+Multi-modal explainable LLM/GNN framework providing attention heatmaps and evidence
+graphs for vulnerability predictions.
+source: https://github.com/jafarov007/VuldGemma`
+    };
+    const DIRS = new Set(['', 'projects', 'publications']);
+    let cwd = ''; // '' = home
+
+    function resolve(path) {
+        if (!path || path === '~' || path === '~/') return '';
+        let parts = path.startsWith('~/') ? path.slice(2).split('/') : path.startsWith('/') ? path.slice(1).split('/') : (cwd ? cwd + '/' + path : path).split('/');
+        const out = [];
+        parts.forEach(p => { if (!p || p === '.') return; if (p === '..') out.pop(); else out.push(p); });
+        return out.join('/');
+    }
+    const isDir = p => DIRS.has(p);
+    const isFile = p => Object.prototype.hasOwnProperty.call(FILES, p);
+    function listDir(dir) {
+        const pre = dir ? dir + '/' : '';
+        const names = new Set();
+        Object.keys(FILES).forEach(f => { if (f.startsWith(pre)) { const rest = f.slice(pre.length); names.add(rest.includes('/') ? rest.split('/')[0] + '/' : rest); } });
+        return [...names].sort((a, b) => (b.endsWith('/') - a.endsWith('/')) || a.localeCompare(b));
+    }
+    const promptPath = () => '~' + (cwd ? '/' + cwd : '');
+    function updatePrompt() {
+        if (promptLong) promptLong.textContent = `jafarov007@sec-lab:${promptPath()}$`;
+        if (promptShort) promptShort.textContent = `${promptPath()}$`;
+        if (termTitle) termTitle.textContent = `jafarov007@sec-lab:${promptPath()}`;
+    }
+
+    // ---- Commands ----
+    const history = [];
     const COMMANDS = {
-        help: () => [
-            line('t-head', 'Available commands:'),
-            h('div', { class: 't-grid' },
-                h('span', { class: 't-accent' }, 'whoami'), h('span', {}, 'Engineer bio'),
-                h('span', { class: 't-accent' }, 'htb'), h('span', {}, 'Hack The Box stats & AWS badge'),
-                h('span', { class: 't-accent' }, 'skills'), h('span', {}, 'Tech stack (AI, Security, Embedded C/C++/Rust, JS, PHP)'),
-                h('span', { class: 't-accent' }, 'publications'), h('span', {}, 'Research papers & Metasploit PR #21616'),
-                h('span', { class: 't-accent' }, 'contact'), h('span', {}, 'Email & profile links'),
-                h('span', { class: 't-accent' }, 'clear'), h('span', {}, 'Clear terminal screen')
-            )
-        ],
-        whoami: () => [
-            line('t-ok', 'Abdul Jafarov (Əbdül Cəfərov) — AI & Cybersecurity Researcher, MSc Computer Engineer, PhD Student in Computer Engineering (Düzce University), Hacker, and Embedded Systems (C/C++, Rust, JS, PHP) Specialist. Continuous learner, researcher, and builder.')
-        ],
-        htb: () => [
+        help: { desc: 'list commands (help <cmd> for details)', run: (args) => {
+            if (args[0] && COMMANDS[args[0]]) return [line('', span('t-accent', args[0]), ` — ${COMMANDS[args[0]].desc}`), COMMANDS[args[0]].usage ? line('t-muted', 'usage: ' + COMMANDS[args[0]].usage) : ''];
+            const groups = [
+                ['explore', ['whoami', 'neofetch', 'ls', 'cd', 'cat', 'tree', 'pwd']],
+                ['profile', ['education', 'skills', 'projects', 'publications', 'htb', 'contact']],
+                ['site', ['goto', 'open', 'copy', 'lang']],
+                ['shell', ['history', 'date', 'echo', 'uname', 'clear']]
+            ];
+            const out = [line('t-head', 'Available commands — click one or type it. Tab completes, ↑/↓ browse history.')];
+            groups.forEach(([g, cmds]) => {
+                out.push(line('t-muted', `# ${g}`));
+                out.push(h('div', { class: 't-grid' }, cmds.map(c => [cmdLink(c), span('', COMMANDS[c].desc)])));
+            });
+            return out;
+        }},
+        whoami: { desc: 'short bio', run: () => [line('t-ok', 'Abdul Jafarov (Əbdül Cəfərov) — AI & Cybersecurity Researcher, MSc Computer Engineer, PhD Student in Computer Engineering (Düzce University), Hacker, and Embedded Systems (C/C++, Rust, JS, PHP) Specialist. Continuous learner, researcher, and builder.')] },
+        neofetch: { desc: 'system summary', run: () => {
+            const art = [
+                '     _       _ ',
+                '    / \\     | |',
+                '   / _ \\ _  | |',
+                '  / ___ \\ |_| |',
+                ' /_/   \\_\\___/ ',
+                '               ',
+                '  sec-lab      '
+            ];
+            const info = [
+                [null, 'jafarov007@sec-lab'],
+                [null, '------------------'],
+                ['Name', 'Abdul Jafarov'],
+                ['Role', 'AI & Cyber Security Researcher'],
+                ['Degree', 'PhD Student · MSc Computer Eng.'],
+                ['University', 'Düzce University'],
+                ['Focus', 'Explainable AI & Security'],
+                ['Langs', 'C/C++, Rust, Python, JS, PHP'],
+                ['HTB', 'AWS Fortress · top 0.04%'],
+                ['OSS', 'Metasploit PR #21616 · AJProxy'],
+                ['Papers', '2 (GNN models)']
+            ];
+            const rows = Math.max(art.length, info.length);
+            const grid = h('div', { class: 't-neofetch' });
+            const artCol = h('pre', { class: 't-art' }, art.join('\n'));
+            const infoCol = h('div', {});
+            for (let i = 0; i < rows; i++) {
+                const [k, v] = info[i] || [null, ''];
+                infoCol.append(line('', k ? span('t-accent', k + ': ') : '', k ? v : span('t-head', v)));
+            }
+            const swatches = h('div', { class: 't-swatches' }, ['#FF5F57', '#FEBC2E', '#28C840', '#22D3EE', '#38BDF8', '#FB7185', '#E8EDF4'].map(c => h('span', { style: `background:${c}` })));
+            infoCol.append(swatches);
+            grid.append(artCol, infoCol);
+            return [grid];
+        }},
+        ls: { desc: 'list files', usage: 'ls [-la] [dir]', run: (args) => {
+            const long = args.some(a => /^-\w*l/.test(a));
+            const target = resolve(args.find(a => !a.startsWith('-')) || '.');
+            if (isFile(target)) return [line('', target.split('/').pop())];
+            if (!isDir(target)) return [line('t-warn', `ls: cannot access '${args.find(a => !a.startsWith('-'))}': No such file or directory`)];
+            const names = listDir(target);
+            if (!long) return [line('', names.map((n, i) => [i ? '   ' : '', n.endsWith('/') ? cmdLink(n, `cd ${resolveRel(target, n)}`) : cmdLink(n, `cat ${resolveRel(target, n)}`)]))];
+            return [line('t-muted', `total ${names.length}`)].concat(names.map(n => {
+                const dir = n.endsWith('/');
+                const size = dir ? 4096 : FILES[(target ? target + '/' : '') + n].length;
+                return line('', span('t-muted', `${dir ? 'd' : '-'}rw-r--r--  1 jafarov007 staff ${String(size).padStart(5)} Dec 12 2026  `),
+                    dir ? cmdLink(n, `cd ${resolveRel(target, n)}`) : cmdLink(n, `cat ${resolveRel(target, n)}`));
+            }));
+        }},
+        cd: { desc: 'change directory', usage: 'cd <dir>', run: (args) => {
+            const t = resolve(args[0] || '~');
+            if (isDir(t)) { cwd = t; updatePrompt(); return []; }
+            if (SECTIONS[args[0]]) return [line('t-muted', `hint: '${args[0]}' is a page section — try `, cmdLink(`goto ${args[0]}`))];
+            return [line('t-warn', `cd: ${args[0]}: ${isFile(t) ? 'Not a directory' : 'No such file or directory'}`)];
+        }},
+        pwd: { desc: 'print working directory', run: () => [line('', '/home/jafarov007' + (cwd ? '/' + cwd : ''))] },
+        cat: { desc: 'print a file', usage: 'cat <file>', run: (args) => {
+            if (!args.length) return [line('t-warn', 'cat: missing file operand — try '), cmdLink('ls')];
+            return args.flatMap(a => {
+                const t = resolve(a);
+                if (isFile(t)) return textBlock(FILES[t]);
+                return [line('t-warn', `cat: ${a}: ${isDir(t) ? 'Is a directory' : 'No such file or directory'}`)];
+            });
+        }},
+        tree: { desc: 'show the filesystem tree', run: () => {
+            const out = [line('t-accent', '~')];
+            const top = listDir('');
+            top.forEach((n, i) => {
+                const lastTop = i === top.length - 1;
+                out.push(line('', span('t-muted', lastTop ? '└── ' : '├── '), n.endsWith('/') ? span('t-accent', n) : cmdLink(n, `cat ~/${n}`)));
+                if (n.endsWith('/')) {
+                    const kids = listDir(n.slice(0, -1));
+                    kids.forEach((k, j) => out.push(line('', span('t-muted', (lastTop ? '    ' : '│   ') + (j === kids.length - 1 ? '└── ' : '├── ')), cmdLink(k, `cat ~/${n}${k}`))));
+                }
+            });
+            out.push(line('t-muted', `${DIRS.size - 1} directories, ${Object.keys(FILES).length} files`));
+            return out;
+        }},
+        education: { desc: 'degrees', run: () => textBlock(FILES['education.md']) },
+        skills: { desc: 'tech stack', run: () => textBlock(FILES['skills.json']) },
+        projects: { desc: 'open-source projects', run: () => [
+            line('t-head', 'Projects & open source:'),
+            line('', '• AJProxy — Rust HTTP/HTTPS interception proxy · ', cmdLink('cat projects/ajproxy.md'), ' · ', cmdLink('open ajproxy')),
+            line('', '• Metasploit PR #21616 — Flowise RCE module · ', cmdLink('cat projects/metasploit-flowise.md'), ' · ', cmdLink('open metasploit'))
+        ]},
+        publications: { desc: 'research papers', run: () => [
+            line('t-head', 'Academic publications & exploits:'),
+            line('', '1. Graphormer and CodeBERT-Based Hybrid Vulnerability Detection (Int. Conference) · ', cmdLink('more', 'cat publications/graphormer-codebert.md')),
+            line('', '2. VuldGemma: An Explainable Multi-Modal Approach for Software Vulnerability Detection · ', cmdLink('more', 'cat publications/vuldgemma.md')),
+            line('', '3. Metasploit Framework: Flowise RCE Module (Pull Request #21616) — ', link(URLS.metasploit, 'PR #21616'))
+        ]},
+        htb: { desc: 'Hack The Box achievements', run: () => [
             line('t-warn t-head', 'Hack The Box Credentials:'),
             line('', '- Achievement: Respected by AWS (AWS Fortress Completed)'),
             line('', '- Rarity: Top 0.04% of global users'),
             line('', '- Earned Date: 04 Apr 2026'),
-            line('', '- Profile: ', link(HTB_URL))
-        ],
-        skills: () => [
-            line('t-head', 'Technical Stack & Domain Expertise:'),
-            line('', h('span', { class: 't-accent' }, '[AI / Deep Learning] '), 'PyTorch, Graph Neural Networks (Graphormer, GNNs), CodeBERT, Gemma, Multi-Modal Learning'),
-            line('', h('span', { class: 't-accent' }, '[Cybersecurity] '), 'Vulnerability Research, Exploit Development, Metasploit Framework (PR #21616), Pen Testing'),
-            line('', h('span', { class: 't-accent' }, '[Embedded Systems] '), 'Raspberry Pi, Arduino, Microcontrollers, Firmware Dev (C/C++, Rust), Hardware Security'),
-            line('', h('span', { class: 't-accent' }, '[Vision / Audio / Data] '), 'Image & video analysis, audio processing, OCR, anomaly detection'),
-            line('', h('span', { class: 't-accent' }, '[Languages] '), 'Python, C/C++, Rust, JavaScript (JS), PHP, Bash/Shell, SQL')
-        ],
-        publications: () => [
-            line('t-head', 'Academic Publications & Exploits:'),
-            line('', '1. Graphormer and CodeBERT-Based Hybrid Vulnerability Detection (Int. Conference)'),
-            line('', '2. VuldGemma: An Explainable Multi-Modal Approach for Software Vulnerability Detection'),
-            line('', '3. Metasploit Framework: Flowise RCE Module (Pull Request #21616) — ', link('https://github.com/rapid7/metasploit-framework/pull/21616', 'PR #21616')),
-            line('', '4. AJProxy: HTTP/HTTPS interception proxy & pentest workbench in Rust — ', link('https://github.com/jafarov007/AJProxy', 'github.com/jafarov007/AJProxy'))
-        ],
-        contact: () => [
-            line('', '- Email: ', link('mailto:jafarovabdul012@gmail.com', 'jafarovabdul012@gmail.com')),
-            line('', '- GitHub: ', link('https://github.com/jafarov007')),
-            line('', '- LinkedIn: ', link('https://tr.linkedin.com/in/abdul-jafarov-4123b537a')),
-            line('', '- HTB Profile: ', link(HTB_URL))
-        ]
+            line('', '- Verify: ', link(URLS.badge)),
+            line('', '- Profile: ', link(URLS.htb))
+        ]},
+        contact: { desc: 'email & profiles', run: () => [
+            line('', '- Email: ', link(URLS.email), '  ', cmdLink('[copy]', 'copy email')),
+            line('', '- GitHub: ', link(URLS.github)),
+            line('', '- LinkedIn: ', link(URLS.linkedin)),
+            line('', '- HTB Profile: ', link(URLS.htb))
+        ]},
+        goto: { desc: 'scroll the page to a section', usage: 'goto <' + Object.keys(SECTIONS).join('|') + '>', run: (args) => {
+            const id = SECTIONS[(args[0] || '').toLowerCase()];
+            if (!id) return [line('t-warn', 'usage: ' + COMMANDS.goto.usage)];
+            document.getElementById(id).scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+            return [line('t-ok', `→ scrolling to #${args[0]}`)];
+        }},
+        open: { desc: 'open a link in a new tab', usage: 'open <' + Object.keys(URLS).join('|') + '>', run: (args) => {
+            const key = (args[0] || '').toLowerCase();
+            const url = URLS[key];
+            if (!url) return [line('t-warn', 'usage: ' + COMMANDS.open.usage)];
+            if (url.startsWith('mailto:')) window.location.href = url; else window.open(url, '_blank', 'noopener');
+            return [line('t-ok', `→ opening `, link(url))];
+        }},
+        copy: { desc: 'copy e-mail to clipboard', usage: 'copy email', run: (args) => {
+            if ((args[0] || 'email') !== 'email') return [line('t-warn', 'usage: copy email')];
+            const ok = line('t-ok', `✓ ${EMAIL} copied to clipboard`);
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(EMAIL).catch(() => { ok.textContent = `Copy failed — e-mail: ${EMAIL}`; ok.className = 't-line t-warn'; });
+            } else { ok.textContent = `Clipboard unavailable — e-mail: ${EMAIL}`; }
+            return [ok];
+        }},
+        lang: { desc: 'switch site language', usage: 'lang <en|tr|az>', run: (args) => {
+            const l = (args[0] || '').toLowerCase();
+            if (!I18N[l]) return [line('', `current: ${currentLang} · usage: lang <en|tr|az>`)];
+            applyLanguage(l);
+            return [line('t-ok', `✓ language set to ${l.toUpperCase()}`)];
+        }},
+        history: { desc: 'command history', run: () => history.length ? history.map((c, i) => line('', span('t-muted', String(i + 1).padStart(4) + '  '), cmdLink(c))) : [line('t-muted', '(empty)')] },
+        date: { desc: 'current date & time', run: () => [line('', new Date().toString())] },
+        echo: { desc: 'print text', usage: 'echo <text>', run: (args) => [line('', args.join(' '))] },
+        uname: { desc: 'system information', run: (args) => [line('', args.includes('-a') ? 'Linux sec-lab 6.x #1 SMP x86_64 GNU/Linux — jafarov007.github.io' : 'Linux')] },
+        clear: { desc: 'clear the screen (Ctrl+L)', run: () => { termOut.replaceChildren(); return null; } },
+        // Hidden extras (not listed in help)
+        sudo: { hidden: true, desc: '', run: () => [line('t-warn', 'jafarov007 is not in the sudoers file. This incident will be reported. 🙂')] },
+        rm: { hidden: true, desc: '', run: (args) => [line('t-warn', args.join(' ').includes('-rf') ? 'rm: nice try — this lab is read-only.' : 'rm: read-only file system')] },
+        exit: { hidden: true, desc: '', run: () => [line('', 'There is no exit from curiosity. Reach me instead: ', link(URLS.email))] },
+        hack: { hidden: true, desc: '', run: () => [line('t-ok', 'Access granted… to my GitHub: '), line('', link(URLS.github))] }
     };
+    const ALIASES = { ll: 'ls -la', dir: 'ls', '?': 'help', man: 'help', mail: 'open email', cls: 'clear', github: 'open github', linkedin: 'open linkedin', about: 'cat about.txt' };
+    function resolveRel(dir, name) { return (dir ? dir + '/' : '') + name.replace(/\/$/, ''); }
+
+    // Typo suggestions (Levenshtein distance)
+    function lev(a, b) {
+        const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+        for (let j = 1; j <= b.length; j++) d[0][j] = j;
+        for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+            d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        return d[a.length][b.length];
+    }
+    function suggest(cmd) {
+        let best = null, bd = 3;
+        Object.keys(COMMANDS).filter(c => !COMMANDS[c].hidden).forEach(c => { const dd = lev(cmd, c); if (dd < bd) { bd = dd; best = c; } });
+        return best;
+    }
+
+    function tokenize(raw) { return (raw.match(/"[^"]*"|'[^']*'|\S+/g) || []).map(t => t.replace(/^["']|["']$/g, '')); }
 
     function run(raw) {
-        const cmd = raw.trim().toLowerCase();
-        if (!cmd) return;
-        if (cmd === 'clear') { termOut.replaceChildren(); return; }
+        const input = raw.trim();
+        if (!input) return;
+        history.push(input); histIdx = history.length;
+        const expanded = ALIASES[input.split(/\s+/)[0].toLowerCase()]
+            ? ALIASES[input.split(/\s+/)[0].toLowerCase()] + input.slice(input.split(/\s+/)[0].length)
+            : input;
+        const [name, ...args] = tokenize(expanded);
+        const cmd = name.toLowerCase();
 
         const block = h('div', { class: 't-block' },
-            line('', h('span', { class: 't-prompt' }, 'jafarov007@sec-lab:~$ '), h('span', { class: 't-cmd' }, cmd))
-        );
+            line('', span('t-prompt', `jafarov007@sec-lab:${promptPath()}$ `), span('t-cmd', input)));
         const handler = COMMANDS[cmd];
-        block.append(...(handler
-            ? handler()
-            : [line('t-warn', `Command not found: '${cmd}'. Type 'help' for options.`)]));
+        let out;
+        if (handler) out = handler.run(args);
+        else {
+            const s = suggest(cmd);
+            out = [line('t-warn', `${cmd}: command not found`), s ? line('t-muted', 'did you mean ', cmdLink(s), '?  ·  type ', cmdLink('help')) : line('t-muted', 'type ', cmdLink('help'), ' to see available commands')];
+        }
+        if (out === null) return; // clear
+        block.append(...out.filter(Boolean));
         termOut.append(block);
         termOut.scrollTop = termOut.scrollHeight;
     }
 
-    // Command history (↑ / ↓)
-    const history = [];
-    let histIdx = 0;
+    // ---- Tab completion ----
+    function complete() {
+        const v = termInput.value;
+        const parts = v.split(/\s+/);
+        let candidates, prefix;
+        if (parts.length <= 1) {
+            prefix = parts[0] || '';
+            candidates = Object.keys(COMMANDS).filter(c => !COMMANDS[c].hidden);
+        } else {
+            prefix = parts[parts.length - 1];
+            const c = parts[0].toLowerCase();
+            if (c === 'goto') candidates = Object.keys(SECTIONS);
+            else if (c === 'open') candidates = Object.keys(URLS);
+            else if (c === 'lang') candidates = ['en', 'tr', 'az'];
+            else if (c === 'copy') candidates = ['email'];
+            else if (c === 'help') candidates = Object.keys(COMMANDS).filter(k => !COMMANDS[k].hidden);
+            else {
+                const slash = prefix.lastIndexOf('/');
+                const base = slash >= 0 ? prefix.slice(0, slash + 1) : '';
+                const dir = resolve(base || '.');
+                candidates = isDir(dir) ? listDir(dir).map(n => base + n) : [];
+            }
+        }
+        const matches = candidates.filter(c => c.startsWith(prefix));
+        if (matches.length === 1) {
+            parts[parts.length - 1] = matches[0];
+            termInput.value = parts.join(' ') + (matches[0].endsWith('/') ? '' : ' ');
+        } else if (matches.length > 1) {
+            let common = matches[0];
+            matches.forEach(m => { while (!m.startsWith(common)) common = common.slice(0, -1); });
+            if (common.length > prefix.length) { parts[parts.length - 1] = common; termInput.value = parts.join(' '); }
+            else {
+                termOut.append(h('div', { class: 't-block' }, line('t-muted', matches.join('   '))));
+                termOut.scrollTop = termOut.scrollHeight;
+            }
+        }
+    }
 
+    let histIdx = 0;
     termForm.addEventListener('submit', e => {
         e.preventDefault();
-        const v = termInput.value;
-        if (v.trim()) { history.push(v); histIdx = history.length; }
-        run(v);
+        run(termInput.value);
         termInput.value = '';
     });
     termInput.addEventListener('keydown', e => {
-        if (e.key === 'ArrowUp' && histIdx > 0) { histIdx--; termInput.value = history[histIdx]; e.preventDefault(); }
-        else if (e.key === 'ArrowDown') {
-            histIdx = Math.min(histIdx + 1, history.length);
-            termInput.value = history[histIdx] || '';
+        if (e.key === 'Tab') { e.preventDefault(); complete(); }
+        else if (e.key === 'ArrowUp' && histIdx > 0) { histIdx--; termInput.value = history[histIdx]; e.preventDefault(); }
+        else if (e.key === 'ArrowDown') { histIdx = Math.min(histIdx + 1, history.length); termInput.value = history[histIdx] || ''; e.preventDefault(); }
+        else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); termOut.replaceChildren(); }
+        else if (e.key === 'c' && e.ctrlKey && !window.getSelection().toString()) {
             e.preventDefault();
+            termOut.append(h('div', { class: 't-block' }, line('', span('t-prompt', `jafarov007@sec-lab:${promptPath()}$ `), span('t-cmd', termInput.value + '^C'))));
+            termInput.value = '';
+            termOut.scrollTop = termOut.scrollHeight;
         }
+    });
+    // Clicking anywhere in the terminal focuses the prompt (but keeps link/button clicks)
+    termOut.addEventListener('click', e => {
+        if (!e.target.closest('a, button') && !window.getSelection().toString()) termInput.focus({ preventScroll: true });
     });
     document.querySelectorAll('.terminal-chips button').forEach(btn => {
         btn.addEventListener('click', () => run(btn.dataset.cmd));
     });
+    updatePrompt();
 })();

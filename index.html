@@ -492,19 +492,20 @@
                             <span class="terminal-shell">bash 5.2</span>
                         </div>
                         <div id="terminal-output" class="terminal-output" role="log" aria-live="polite">
-                            <div class="t-line t-accent" data-i18n="term_welcome">Type 'help' or 'contact' to interact with JafarovSecLab Terminal CLI.</div>
+                            <div class="t-line t-accent" data-i18n="term_welcome">Welcome to sec-lab. Type 'help' to see commands, or try 'neofetch', 'ls' and 'cat about.txt'.</div>
                             <div class="t-line t-muted" data-i18n="term_prompt_hint">Commands: help | skills | htb | publications | contact | clear</div>
                         </div>
                         <div class="terminal-chips" aria-label="Quick commands">
-                            <button type="button" data-cmd="whoami">whoami</button>
-                            <button type="button" data-cmd="skills">skills</button>
-                            <button type="button" data-cmd="htb">htb</button>
-                            <button type="button" data-cmd="publications">publications</button>
+                            <button type="button" data-cmd="help">help</button>
+                            <button type="button" data-cmd="neofetch">neofetch</button>
+                            <button type="button" data-cmd="ls -la">ls -la</button>
+                            <button type="button" data-cmd="cat about.txt">cat about.txt</button>
+                            <button type="button" data-cmd="projects">projects</button>
                             <button type="button" data-cmd="contact">contact</button>
                         </div>
                         <form id="terminal-form" class="terminal-form" autocomplete="off">
                             <label for="terminal-input"><span class="long">jafarov007@sec-lab:~$</span><span class="short">~$</span></label>
-                            <input type="text" id="terminal-input" spellcheck="false" placeholder="type a command (e.g. help, skills)..." data-i18n-placeholder="term_placeholder">
+                            <input type="text" id="terminal-input" spellcheck="false" placeholder="type a command (e.g. help, neofetch, ls)..." data-i18n-placeholder="term_placeholder">
                             <button type="submit">Exec ⏎</button>
                         </form>
                     </div>
