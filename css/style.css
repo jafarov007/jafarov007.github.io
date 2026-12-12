@@ -658,7 +658,7 @@ ul { list-style: none; }
 .code-field {
     position: absolute; inset: 0; z-index: 1;
     display: flex; justify-content: space-between; gap: 32px; padding: 0 2vw;
-    opacity: 0.2;
+    opacity: 0.24;
     -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.7) 9%, rgba(0, 0, 0, 0.26) 30%, rgba(0, 0, 0, 0.26) 66%, #000 88%, #000 100%);
             mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.7) 9%, rgba(0, 0, 0, 0.26) 30%, rgba(0, 0, 0, 0.26) 66%, #000 88%, #000 100%);
 }
@@ -679,7 +679,7 @@ ul { list-style: none; }
 .code-track .f { color: #7DD3FC; }
 .code-track .n { color: #F472B6; }
 .code-track .file { color: #34D399; }
-@media (max-width: 900px) { .code-field { opacity: 0.13; } .code-col { width: 260px; } .code-track { font-size: 11px; } }
+@media (max-width: 900px) { .code-field { opacity: 0.17; } .code-col { width: 260px; } .code-track { font-size: 11px; } }
 
 .date-badge.is-current { color: var(--emerald); border-color: rgba(4, 120, 87, 0.3); background: rgba(4, 120, 87, 0.07); display: inline-flex; align-items: center; gap: 8px; }
 .date-badge.is-current::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.18); }
@@ -712,6 +712,51 @@ ul { list-style: none; }
     .hero-in[data-reveal="left"] { --from: translate3d(-28px, 0, 0); }
     .hero-in[data-reveal="tilt-right"] { --from: translate3d(28px, 0, 0); }
 }
+
+/* ==========================================================================
+   TOUCH DEVICES — performance + scroll-bound animations (desktop untouched)
+   ========================================================================== */
+@media (max-width: 900px), (pointer: coarse) {
+    /* Cheaper surfaces: no live blur behind header/menus, no permanent GPU layers */
+    .site-header.is-scrolled { background: rgba(10, 13, 18, 0.94); backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .mobile-nav, .portrait-card, .portrait-badge { backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .portrait-card, .portrait-badge { background: rgba(14, 18, 24, 0.95); }
+    .reveal, .hero-copy, .portrait-wrap { will-change: auto; }
+
+    /* Background: same look, lighter to render — overlays instead of animated masks */
+    .aurora.a3 { display: none; }
+    .aurora { width: 120vw; height: 120vw; }
+    .code-field { -webkit-mask-image: none; mask-image: none; }
+    .code-col { -webkit-mask-image: none; mask-image: none; }
+    .code-field::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background:
+            linear-gradient(180deg, var(--bg) 0%, transparent 10%, transparent 90%, var(--bg) 100%),
+            linear-gradient(90deg, transparent 0%, rgba(10, 13, 18, 0.55) 35%, rgba(10, 13, 18, 0.55) 65%, transparent 100%);
+    }
+}
+
+/* Scroll-driven reveals: progress follows the finger 1:1 on the compositor, replays in reverse */
+@supports (animation-timeline: view()) {
+    @media (max-width: 900px), (pointer: coarse) {
+        .sda .reveal {
+            opacity: 1; transform: none; filter: none;
+            transition: box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+            --rv: translate3d(0, 44px, 0);
+            animation: rvIn linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 240px;
+        }
+        .sda .reveal[data-reveal="left"], .sda .reveal[data-reveal="tilt-left"] { --rv: translate3d(-48px, 0, 0); }
+        .sda .reveal[data-reveal="right"], .sda .reveal[data-reveal="tilt-right"] { --rv: translate3d(48px, 0, 0); }
+        .sda .reveal[data-reveal="zoom"] { --rv: scale(0.92); }
+        .sda .reveal[data-reveal="flip"] { --rv: perspective(900px) rotateX(-14deg) translate3d(0, 36px, 0); transform-origin: 50% 0%; }
+        .sda .timeline::before { animation: tlDraw linear both; animation-timeline: view(); animation-range: entry 15% cover 70%; }
+    }
+}
+@keyframes rvIn { from { opacity: 0; transform: var(--rv); } to { opacity: 1; transform: none; } }
+@keyframes tlDraw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.no-js .reveal { animation: none !important; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
@@ -765,6 +810,7 @@ ul { list-style: none; }
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     .hero-in { animation: none !important; }
+    .sda .reveal, .sda .timeline::before { animation: none !important; }
     .reveal, .reveal * { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
     .timeline::before { transform: none !important; }
     .caret { animation: none; }

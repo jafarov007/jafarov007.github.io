@@ -489,11 +489,13 @@
     const sectionHeads = [...document.querySelectorAll('.section-head')];
     const canAnimate = !prefersReducedMotion && 'IntersectionObserver' in window;
     const isTouch = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+    // Scroll-driven CSS animations handle reveals on touch devices (class set in <head>)
+    const cssDriven = document.documentElement.classList.contains('sda');
 
     // Stagger index among sibling .reveal elements (grid cards, pillars, list items)
     revealEls.forEach(el => {
         const sibs = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
-        if (sibs.length > 1) el.style.setProperty('--d', isTouch ? `${Math.min(sibs.indexOf(el), 1) * 60}ms` : `${Math.min(sibs.indexOf(el), 5) * 110}ms`);
+        if (sibs.length > 1) el.style.setProperty('--d', isTouch ? `${Math.min(sibs.indexOf(el), 2) * 70}ms` : `${Math.min(sibs.indexOf(el), 5) * 110}ms`);
     });
 
     function show(el) {
@@ -513,6 +515,23 @@
 
     if (!canAnimate) {
         revealEls.concat(sectionHeads).forEach(el => el.classList.add('is-visible', 'is-done'));
+    } else if (cssDriven) {
+        // CSS animates the cards with the scroll itself; JS only handles the title wipe and the counters
+        revealEls.forEach(el => el.classList.add('is-visible', 'is-done'));
+        // Short elements finish the moment they are fully on screen; tall ones after 240px of travel
+        const fitRanges = () => revealEls.forEach(el => {
+            el.style.animationRangeEnd = el.offsetHeight < 240 ? 'entry 100%' : '';
+        });
+        fitRanges();
+        window.addEventListener('resize', fitRanges);
+        const ioLite = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                const el = entry.target;
+                if (entry.isIntersecting) { el.classList.add('is-visible'); if (el.matches('.stats') && !el.dataset.counted) { el.dataset.counted = '1'; countUp(el); } }
+                else if (entry.boundingClientRect.top > window.innerHeight) el.classList.remove('is-visible');
+            });
+        }, { rootMargin: '0px', threshold: 0 });
+        sectionHeads.concat(revealEls.filter(el => el.matches('.stats'))).forEach(el => ioLite.observe(el));
     } else {
         const io = new IntersectionObserver(entries => {
             entries.forEach(entry => {
@@ -523,8 +542,8 @@
                 else if (entry.boundingClientRect.top > window.innerHeight) hide(el);
             });
         }, isTouch
-            // Phones: start while the element is still ~35% of a screen below the fold
-            ? { rootMargin: '0px 0px 35% 0px', threshold: 0 }
+            // Touch fallback (no scroll-driven CSS): start the moment the first pixel enters
+            ? { rootMargin: '0px', threshold: 0 }
             : { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
         revealEls.concat(sectionHeads).forEach(el => io.observe(el));
     }
@@ -553,13 +572,14 @@
     const desktop = window.matchMedia('(min-width: 901px)');
 
     function scrollEffects() {
+        if (isTouch && cssDriven) return; // parallax is desktop-only; timeline line is drawn by CSS
         const y = window.scrollY, vh = window.innerHeight;
         if (canAnimate && desktop.matches && y < vh * 1.2) {
             const k = Math.min(y / vh, 1);
             heroCopy.style.transform = `translate3d(0, ${y * 0.18}px, 0)`;
             heroCopy.style.opacity = String(1 - k * 0.9);
             portraitWrap.style.transform = `translate3d(0, ${y * 0.08}px, 0) scale(${1 - k * 0.06})`;
-        } else if (!desktop.matches) {
+        } else if (!desktop.matches && heroCopy.style.transform) {
             heroCopy.style.transform = portraitWrap.style.transform = heroCopy.style.opacity = '';
         }
         if (timeline) {
