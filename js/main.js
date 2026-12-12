@@ -4,6 +4,7 @@
 
 (() => {
     'use strict';
+    window.__ajReady = true;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

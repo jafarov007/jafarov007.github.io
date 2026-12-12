@@ -27,7 +27,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
     <link rel="stylesheet" href="css/style.css">
 
     <script type="application/ld+json">
@@ -48,7 +49,7 @@
         ]
     }
     </script>
-    <script>document.documentElement.classList.remove('no-js');</script>
+    <script>document.documentElement.classList.remove('no-js');setTimeout(function(){if(!window.__ajReady)document.documentElement.classList.add('no-js');},2500);</script>
 </head>
 
 <body>
@@ -107,23 +108,23 @@
             <div class="container">
                 <div class="hero-grid">
                     <div class="hero-copy">
-                        <span class="status-pill reveal" data-reveal="down">
+                        <span class="status-pill hero-in" data-reveal="down" style="--hd:0ms">
                             <span class="status-dot" aria-hidden="true"></span>
                             <span data-i18n="hero_badge">AI & Cybersecurity Researcher</span>
                         </span>
 
-                        <h1 class="hero-title reveal" data-reveal="up"><span data-i18n="hero_name">Abdul Jafarov</span><span class="accent-dot">.</span></h1>
+                        <h1 class="hero-title hero-in" data-reveal="up" style="--hd:110ms"><span data-i18n="hero_name">Abdul Jafarov</span><span class="accent-dot">.</span></h1>
 
-                        <p class="hero-role reveal" data-reveal="left" aria-live="off">
+                        <p class="hero-role hero-in" data-reveal="left" style="--hd:220ms" aria-live="off">
                             <span class="prompt" aria-hidden="true">&gt;</span>
                             <span id="typing-text">AI & Cyber Security Researcher</span><span class="caret" aria-hidden="true"></span>
                         </p>
 
-                        <p class="hero-bio reveal" data-reveal="up" data-i18n="hero_bio_short">
+                        <p class="hero-bio hero-in" data-reveal="up" style="--hd:330ms" data-i18n="hero_bio_short">
                             Continuous learner, researcher, and builder exploring the intersection of Artificial Intelligence, Deep Learning, and Cybersecurity.
                         </p>
 
-                        <div class="hero-ctas reveal" data-reveal="up">
+                        <div class="hero-ctas hero-in" data-reveal="up" style="--hd:440ms">
                             <a href="#research" class="btn btn-primary">
                                 <i class="fa-solid fa-flask" aria-hidden="true"></i>
                                 <span data-i18n="btn_projects">Explore Research</span>
@@ -134,7 +135,7 @@
                             </a>
                         </div>
 
-                        <div class="hero-social reveal" data-reveal="up">
+                        <div class="hero-social hero-in" data-reveal="up" style="--hd:550ms">
                             <a class="chip-link" href="https://profile.hackthebox.com/profile/019d212c-c348-7008-9069-35beb7cd9b38?utm_medium=copy_url" target="_blank" rel="noopener">
                                 <i class="fa-solid fa-cube" style="color: var(--emerald)" aria-hidden="true"></i> HTB Profile
                             </a>
@@ -148,7 +149,7 @@
                     </div>
 
                     <div class="portrait-wrap">
-                    <figure class="portrait reveal" data-reveal="tilt-right">
+                    <figure class="portrait hero-in" data-reveal="tilt-right" style="--hd:0ms">
                         <div class="portrait-frame">
                             <picture>
                                 <source srcset="assets/profile.webp" type="image/webp">

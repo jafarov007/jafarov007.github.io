@@ -684,6 +684,14 @@ ul { list-style: none; }
 .date-badge.is-current { color: var(--emerald); border-color: rgba(4, 120, 87, 0.3); background: rgba(4, 120, 87, 0.07); display: inline-flex; align-items: center; gap: 8px; }
 .date-badge.is-current::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.18); }
 
+/* Hero entrance: pure CSS so it never waits for JavaScript or the network */
+.hero-in { --from: translate3d(0, 48px, 0); animation: heroIn 1000ms var(--ease) var(--hd, 0ms) both; }
+.hero-in[data-reveal="down"] { --from: translate3d(0, -72px, 0); }
+.hero-in[data-reveal="left"] { --from: translate3d(-90px, 0, 0); }
+.hero-in[data-reveal="tilt-right"] { --from: perspective(1200px) rotateY(-16deg) translate3d(70px, 0, 0); transform-origin: 100% 50%; }
+@keyframes heroIn { from { opacity: 0; transform: var(--from); } to { opacity: 1; transform: none; } }
+.no-js .hero-in { animation: none; }
+
 /* Phones & tablets: faster, lighter entrances that start before the element is on screen */
 @media (max-width: 900px), (pointer: coarse) {
     .reveal {
@@ -699,6 +707,10 @@ ul { list-style: none; }
     .reveal[data-reveal="zoom"] { transform: scale(0.96); filter: none; }
     .reveal.is-visible { transform: none; }
     .section-head .section-title { transition-duration: 600ms; transition-delay: 0ms; }
+    .hero-in { animation-duration: 620ms; --from: translate3d(0, 28px, 0); }
+    .hero-in[data-reveal="down"] { --from: translate3d(0, -28px, 0); }
+    .hero-in[data-reveal="left"] { --from: translate3d(-28px, 0, 0); }
+    .hero-in[data-reveal="tilt-right"] { --from: translate3d(28px, 0, 0); }
 }
 
 /* ---------- Responsive ---------- */
@@ -752,6 +764,7 @@ ul { list-style: none; }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    .hero-in { animation: none !important; }
     .reveal, .reveal * { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
     .timeline::before { transform: none !important; }
     .caret { animation: none; }
