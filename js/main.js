@@ -14,19 +14,19 @@
         en: [
             "AI & Cyber Security Researcher",
             "Software Vulnerability Detection Specialist",
-            "MSc Computer Engineer & Hacker",
+            "PhD Student · MSc Computer Engineer & Hacker",
             "Embedded Systems & Firmware Developer (C/C++, Rust)"
         ],
         tr: [
             "Yapay Zeka ve Siber Güvenlik Araştırmacısı",
             "Yazılım Zafiyet Tespiti Uzmanı",
-            "Yüksek Mühendis & Hacker",
+            "Doktora Öğrencisi · Yüksek Mühendis & Hacker",
             "Gömülü Sistemler ve Donanım Geliştirici (C/C++, Rust)"
         ],
         az: [
             "Süni İntellekt və Kibertəhlükəsizlik Tədqiqatçısı",
             "Proqram Təminatı Zəiflik Analitiki",
-            "Kompüter Mühəndisi (MSc) & Hacker",
+            "Doktorant · Kompüter Mühəndisi (MSc) & Hacker",
             "Quraşdırılmış Sistemlər Mühəndisi (C/C++, Rust)"
         ]
     };
@@ -59,13 +59,19 @@
             lbl_degree: "Degree",
             lbl_focus: "Focus",
             lbl_languages: "Languages",
-            stat_degree: "MSc Computer Engineering",
+            stat_degree: "PhD Student · MSc Computer Eng.",
             stat_specialty: "Explainable AI & Security",
 
             sec_about_title: "About Me",
             sec_about_desc: "Passionate AI and Cybersecurity Engineer focused on developing explainable deep learning models for software vulnerability detection, automated exploit analysis, and hardware security. Blending academic research with hands-on offensive security.",
 
             sec_edu_title: "Education",
+            hero_card_title: "PhD Student · Computer Engineering",
+            hero_card_sub: "Düzce University",
+            edu_phd_title: "PhD in Computer Engineering",
+            edu_phd_school: "Düzce University / Computer Engineering",
+            edu_phd_date: "2026 - Present",
+            edu_phd_desc: "Ongoing doctoral studies, continuing research on explainable AI and deep learning for software vulnerability detection.",
             edu_msc_title: "MSc in Computer Engineering",
             edu_msc_school: "Düzce University / Advanced AI Research",
             edu_msc_date: "2024 - 2026",
@@ -156,13 +162,19 @@
             lbl_degree: "Derece",
             lbl_focus: "Odak",
             lbl_languages: "Diller",
-            stat_degree: "Yüksek Mühendis (MSc)",
+            stat_degree: "Doktora Öğrencisi · MSc",
             stat_specialty: "Açıklanabilir YZ ve Güvenlik",
 
             sec_about_title: "Hakkımda",
             sec_about_desc: "Yazılım zafiyet tespiti, otomatik sızma testi araçları ve donanım güvenliği için açıklanabilir derin öğrenme modelleri geliştiren Yapay Zeka ve Siber Güvenlik Mühendisi. Akademik araştırmaları pratik sızma testi deneyimiyle birleştiriyorum.",
 
             sec_edu_title: "Eğitim",
+            hero_card_title: "Doktora Öğrencisi · Bilgisayar Mühendisliği",
+            hero_card_sub: "Düzce Üniversitesi",
+            edu_phd_title: "Bilgisayar Mühendisliği Doktora (PhD)",
+            edu_phd_school: "Düzce Üniversitesi / Bilgisayar Mühendisliği",
+            edu_phd_date: "2026 - Devam ediyor",
+            edu_phd_desc: "Yazılım zafiyet tespiti için açıklanabilir yapay zeka ve derin öğrenme üzerine araştırmaların sürdürüldüğü doktora çalışmaları.",
             edu_msc_title: "Bilgisayar Mühendisliği Yüksek Lisans (MSc)",
             edu_msc_school: "Düzce Üniversitesi / İleri YZ Araştırmaları",
             edu_msc_date: "2024 - 2026",
@@ -253,13 +265,19 @@
             lbl_degree: "Dərəcə",
             lbl_focus: "Fokus",
             lbl_languages: "Dillər",
-            stat_degree: "Kompüter Mühəndisliyi (MSc)",
+            stat_degree: "Doktorant · MSc",
             stat_specialty: "İzah Edilə Bilən Sİ və Təhlükəsizlik",
 
             sec_about_title: "Haqqımda",
             sec_about_desc: "Proqram təminatı zəifliklərinin təyini, avtomatlaşdırılmış sızma testi alətləri və avadanlıq təhlükəsizliyi üçün izah edilə bilən dərin öyrənmə modelləri hazırlayan Süni İntellekt mühəndisi.",
 
             sec_edu_title: "Təhsil",
+            hero_card_title: "Doktorant · Kompüter Mühəndisliyi",
+            hero_card_sub: "Düzce Universiteti",
+            edu_phd_title: "Kompüter Mühəndisliyi üzrə Doktorantura (PhD)",
+            edu_phd_school: "Düzce Universiteti / Kompüter Mühəndisliyi",
+            edu_phd_date: "2026 - Davam edir",
+            edu_phd_desc: "Proqram təminatı zəifliklərinin təyini üçün izah edilə bilən süni intellekt və dərin öyrənmə üzrə tədqiqatların davam etdirildiyi doktorantura təhsili.",
             edu_msc_title: "Kompüter Mühəndisliyi Magistr (MSc)",
             edu_msc_school: "Düzce Universiteti / İrəli Sİ Tədqiqatları",
             edu_msc_date: "2024 - 2026",
@@ -552,6 +570,172 @@
     }
 
     // ==========================================
+    // 6b. LIVING BACKGROUND — real snippets from AJProxy (Rust) and analizscript (Python)
+    // ==========================================
+    const SNIPPETS = [
+String.raw`// AJProxy · src/proxy/listener.rs
+pub fn get_local_ip() -> String {
+    if let Ok(socket) = std::net::UdpSocket::bind("0.0.0.0:0") {
+        if socket.connect("8.8.8.8:80").is_ok() {
+            if let Ok(addr) = socket.local_addr() {
+                return addr.ip().to_string();
+            }
+        }
+    }
+    "127.0.0.1".into()
+}
+
+pub static ref UPSTREAM_AGENT: ureq::Agent = {
+    let tls_connector = native_tls::TlsConnector::builder()
+        .danger_accept_invalid_certs(true)
+        .build()
+        .unwrap_or_else(|_| native_tls::TlsConnector::new().unwrap());
+    ureq::AgentBuilder::new()
+        .tls_connector(Arc::new(tls_connector))
+        .redirects(0)
+        .timeout(Duration::from_secs(60))
+        .max_idle_connections(100)
+        .build()
+};`,
+String.raw`# analizscript · htbrecon.py
+def nmap_full_scan(ip, results):
+    """Phase-1: nmap -p- --min-rate 1000 -sS <ip>"""
+    cmd = ['nmap', '-p-', '--min-rate', '1000', '-sS', ip]
+    t0 = time.time()
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    elapsed = time.time() - t0
+    output = proc.stdout
+
+    # Parse open / filtered ports
+    open_ports = re.findall(r'^(\d+)/\w+\s+open\s', output, re.MULTILINE)
+    filtered_ports = re.findall(r'^(\d+)/\w+\s+filtered\s', output, re.MULTILINE)
+    results['open_ports'] = open_ports
+    results['filtered_ports'] = filtered_ports
+
+_lock = threading.Lock()
+
+def tprint(*args, **kwargs):
+    """Thread-safe print."""
+    with _lock:
+        print(*args, **kwargs, flush=True)`,
+String.raw`// AJProxy · src/intruder/mod.rs
+impl IntruderEngine {
+    /// Count number of §...§ marked positions in template
+    pub fn count_positions(template: &str) -> usize {
+        let count = template.matches('§').count();
+        count / 2
+    }
+
+    pub fn build_combinations(
+        attack_type: &AttackType,
+        template: &str,
+        payload_sets: &[PayloadSet],
+        pos_set_indices: &[usize],
+    ) -> Vec<(String, String)> {
+        let pos_count = Self::count_positions(template);
+        if pos_count == 0 {
+            return Vec::new();
+        }
+        let mut results = Vec::new();
+        // Sniper · Battering Ram · Pitchfork · Cluster Bomb
+    }
+}`,
+String.raw`// AJProxy · src/codec/jwt.rs
+pub fn decode(input: &str) -> Result<String, String> {
+    let clean = input.trim();
+    let parts: Vec<&str> = clean.split('.').collect();
+    if parts.len() < 2 {
+        return Err("Invalid JWT structure".to_string());
+    }
+    let header_bytes = base64::decode(parts[0])
+        .map_err(|e| format!("JWT Header Decode Error: {}", e))?;
+    let payload_bytes = base64::decode(parts[1])
+        .map_err(|e| format!("JWT Payload Decode Error: {}", e))?;
+    let mut out = String::new();
+    out.push_str("=== JWT HEADER ===\n");
+    Ok(out)
+}`,
+String.raw`# analizscript · htbrecon.py
+def nmap_detailed_scan(ip, open_ports, results):
+    """Phase-2: nmap -p <ports> -sC -sV <ip>"""
+    if not open_ports:
+        return
+    ports_str = ','.join(open_ports)
+    cmd = ['nmap', '-p', ports_str, '-sC', '-sV', ip]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    results['detailed'] = proc.stdout
+
+// AJProxy · src/codec/base64.rs
+pub fn decode(input: &str) -> Result<Vec<u8>, String> {
+    let clean: String = input.chars()
+        .filter(|c| !c.is_whitespace()).collect();
+    STANDARD.decode(&clean)
+        .or_else(|_| URL_SAFE_NO_PAD.decode(&clean))
+        .map_err(|e| format!("Base64 Decode Error: {}", e))
+}`
+    ];
+
+    const KW = new Set(['pub','fn','let','mut','if','else','return','use','impl','struct','for','in','match','Ok','Err','Self','self','def','import','with','not','as','static','ref','true','false','None','String','Vec','usize','str','u8']);
+
+    // Minimal tokenizer -> DOM spans (no innerHTML)
+    function highlight(line) {
+        const frag = document.createDocumentFragment();
+        const add = (cls, text) => {
+            if (!text) return;
+            if (!cls) { frag.append(text); return; }
+            const sp = document.createElement('span'); sp.className = cls; sp.textContent = text; frag.append(sp);
+        };
+        const cIdx = (() => { const m = line.match(/^\s*(\/\/|#(?!\[))/); return m ? m.index : -1; })();
+        if (cIdx >= 0) { add(line.includes('·') ? 'c file' : 'c', line); return frag; }
+        const re = /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\b\d+\b|\b[A-Za-z_][A-Za-z0-9_]*\b(?=\s*\()|\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
+        let last = 0, m;
+        while ((m = re.exec(line))) {
+            add('', line.slice(last, m.index));
+            const t = m[0];
+            if (t[0] === '"' || t[0] === "'") add('s', t);
+            else if (/^\d+$/.test(t)) add('n', t);
+            else if (KW.has(t)) add('k', t);
+            else if (line[re.lastIndex] === '(' || /\s*\(/.test(line.slice(re.lastIndex, re.lastIndex + 2))) add('f', t);
+            else add('', t);
+            last = re.lastIndex;
+        }
+        add('', line.slice(last));
+        return frag;
+    }
+
+    const field = document.querySelector('.code-field');
+    function buildCodeField() {
+        if (!field) return;
+        field.replaceChildren();
+        const cols = Math.max(2, Math.min(5, Math.floor(window.innerWidth / 360)));
+        for (let i = 0; i < cols; i++) {
+            const col = document.createElement('div');
+            col.className = 'code-col' + (i % 2 ? ' is-down' : '');
+            const track = document.createElement('div');
+            track.className = 'code-track';
+            track.style.setProperty('--t', `${110 + ((i * 37) % 60)}s`);
+            // Two identical halves -> seamless loop at -50%
+            const lines = [];
+            for (let k = 0; k < SNIPPETS.length; k++) lines.push(...SNIPPETS[(i + k) % SNIPPETS.length].split('\n'), '', '');
+            for (let half = 0; half < 2; half++) {
+                lines.forEach(l => { track.append(highlight(l), '\n'); });
+            }
+            col.append(track);
+            field.append(col);
+        }
+    }
+    buildCodeField();
+    let lastCols = 0, rT;
+    window.addEventListener('resize', () => {
+        clearTimeout(rT);
+        rT = setTimeout(() => {
+            const c = Math.max(2, Math.min(5, Math.floor(window.innerWidth / 360)));
+            if (c !== lastCols) { lastCols = c; buildCodeField(); }
+        }, 200);
+    });
+    lastCols = Math.max(2, Math.min(5, Math.floor(window.innerWidth / 360)));
+
+    // ==========================================
     // 7. INTERACTIVE TERMINAL
     // ==========================================
     const termOut = document.getElementById('terminal-output');
@@ -585,7 +769,7 @@
             )
         ],
         whoami: () => [
-            line('t-ok', 'Abdul Jafarov (Əbdül Cəfərov) — AI & Cybersecurity Researcher, MSc Computer Engineer, Hacker, and Embedded Systems (C/C++, Rust, JS, PHP) Specialist. Continuous learner, researcher, and builder.')
+            line('t-ok', 'Abdul Jafarov (Əbdül Cəfərov) — AI & Cybersecurity Researcher, MSc Computer Engineer, PhD Student in Computer Engineering (Düzce University), Hacker, and Embedded Systems (C/C++, Rust, JS, PHP) Specialist. Continuous learner, researcher, and builder.')
         ],
         htb: () => [
             line('t-warn t-head', 'Hack The Box Credentials:'),

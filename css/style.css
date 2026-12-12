@@ -94,7 +94,7 @@ ul { list-style: none; }
 .bg-decor {
     position: fixed; inset: 0; z-index: -1; pointer-events: none;
     background:
-        radial-gradient(900px 520px at 78% -8%, rgba(34, 211, 238, 0.10), transparent 60%),
+        radial-gradient(900px 520px at 78% -8%, rgba(34, 211, 238, 0.06), transparent 60%),
         radial-gradient(700px 480px at -10% 30%, rgba(56, 189, 248, 0.05), transparent 60%),
         var(--bg);
 }
@@ -627,6 +627,51 @@ ul { list-style: none; }
 /* Stat numbers */
 .stat .num { font-variant-numeric: tabular-nums; }
 
+/* ==========================================================================
+   LIVING BACKGROUND: aurora light + drifting source code
+   ========================================================================== */
+.bg-decor { overflow: hidden; }
+.bg-decor::after { z-index: 2; }
+.aurora {
+    position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%;
+    pointer-events: none; will-change: transform;
+}
+.aurora.a1 { top: -35vmax; right: -20vmax; background: radial-gradient(closest-side, rgba(34, 211, 238, 0.16), rgba(34, 211, 238, 0.05) 55%, transparent); animation: drift1 34s ease-in-out infinite alternate; }
+.aurora.a2 { top: 30vh; left: -35vmax; background: radial-gradient(closest-side, rgba(59, 130, 246, 0.13), rgba(99, 102, 241, 0.04) 55%, transparent); animation: drift2 42s ease-in-out infinite alternate; }
+.aurora.a3 { bottom: -40vmax; right: 5vw; background: radial-gradient(closest-side, rgba(16, 185, 129, 0.10), rgba(20, 184, 166, 0.03) 55%, transparent); animation: drift3 50s ease-in-out infinite alternate; }
+@keyframes drift1 { 0% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(-14vw, 12vh, 0) scale(1.15); } 100% { transform: translate3d(-4vw, 26vh, 0) scale(0.95); } }
+@keyframes drift2 { 0% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(18vw, -10vh, 0) scale(1.1); } 100% { transform: translate3d(8vw, 18vh, 0) scale(1.2); } }
+@keyframes drift3 { 0% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(-20vw, -14vh, 0) scale(1.2); } 100% { transform: translate3d(-30vw, 4vh, 0) scale(0.9); } }
+
+.code-field {
+    position: absolute; inset: 0; z-index: 1;
+    display: flex; justify-content: space-between; gap: 32px; padding: 0 2vw;
+    opacity: 0.11;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.7) 9%, rgba(0, 0, 0, 0.18) 30%, rgba(0, 0, 0, 0.18) 66%, #000 88%, #000 100%);
+            mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.7) 9%, rgba(0, 0, 0, 0.18) 30%, rgba(0, 0, 0, 0.18) 66%, #000 88%, #000 100%);
+}
+.code-col {
+    flex: 0 0 auto; width: 340px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+            mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+}
+.code-track {
+    font-family: var(--font-mono); font-size: 12px; line-height: 1.85; white-space: pre; color: #9FB0C6;
+    animation: codeScroll var(--t, 120s) linear infinite; will-change: transform;
+}
+.code-col.is-down .code-track { animation-direction: reverse; }
+@keyframes codeScroll { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -50%, 0); } }
+.code-track .k { color: #22D3EE; }
+.code-track .s { color: #FBBF24; }
+.code-track .c { color: #5B6B80; font-style: italic; }
+.code-track .f { color: #7DD3FC; }
+.code-track .n { color: #F472B6; }
+.code-track .file { color: #34D399; }
+@media (max-width: 900px) { .code-field { opacity: 0.07; } .code-col { width: 260px; } .code-track { font-size: 11px; } }
+
+.date-badge.is-current { color: var(--emerald); border-color: rgba(4, 120, 87, 0.3); background: rgba(4, 120, 87, 0.07); display: inline-flex; align-items: center; gap: 8px; }
+.date-badge.is-current::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.18); }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
     .nav { display: none; }
@@ -681,6 +726,7 @@ ul { list-style: none; }
     .reveal, .reveal * { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
     .timeline::before { transform: none !important; }
     .caret { animation: none; }
+    .aurora, .code-track { animation: none !important; }
 }
 
 @media print {
