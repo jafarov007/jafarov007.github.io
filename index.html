@@ -1,621 +1,518 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
-
+<html lang="en" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Abdul Jafarov | AI & Cyber Security Researcher</title>
-    
-    <!-- Meta Descriptions for SEO -->
+
     <meta name="description" content="Personal Portfolio of Abdul Jafarov — AI & Cyber Security Researcher, MSc Computer Engineer, Hacker, and Embedded Systems Specialist.">
     <meta name="keywords" content="Abdul Jafarov, Əbdül Cəfərov, AI, Cyber Security, Vulnerability Detection, Deep Learning, Graphormer, CodeBERT, VuldGemma, Hack The Box, AWS Fortress, Embedded Systems, Raspberry Pi, Arduino, Rust, Metasploit PR 21616">
     <meta name="author" content="Abdul Jafarov">
     <meta name="google-site-verification" content="v9lOvREHGkvk60UQL9uxdBiDJG61-ZDzfcxzsGK3GGA" />
+    <meta name="theme-color" content="#0A0D12">
+    <link rel="canonical" href="https://jafarov007.github.io/">
 
-    <!-- Favicon -->
-    <link rel="icon" href="assets/profile.jpg" type="image/jpeg">
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Abdul Jafarov | AI & Cyber Security Researcher">
+    <meta property="og:description" content="AI & Cyber Security Researcher — explainable deep learning for vulnerability detection, offensive security, and embedded systems.">
+    <meta property="og:url" content="https://jafarov007.github.io/">
+    <meta property="og:image" content="https://jafarov007.github.io/assets/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Google Fonts -->
+    <link rel="icon" href="assets/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/favicon.png">
+    <link rel="preload" as="image" href="assets/profile.webp" type="image/webp">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- FontAwesome CDN -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- Lenis Smooth Scroll CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
-
-    <!-- Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        darkBg: '#0b0f17',
-                        cyanNeon: '#00E5FF',
-                        redNeon: '#ff2a5f',
-                        cardDark: 'rgba(18, 24, 38, 0.75)',
-                    },
-                    fontFamily: {
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                        sans: ['"Inter"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-
-    <!-- Custom Style CSS -->
     <link rel="stylesheet" href="css/style.css">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Abdul Jafarov",
+        "alternateName": "Əbdül Cəfərov",
+        "jobTitle": "AI & Cyber Security Researcher",
+        "image": "https://jafarov007.github.io/assets/profile.jpg",
+        "url": "https://jafarov007.github.io/",
+        "email": "mailto:jafarovabdul012@gmail.com",
+        "alumniOf": ["Düzce University", "Nakhchivan State University"],
+        "sameAs": [
+            "https://github.com/jafarov007",
+            "https://tr.linkedin.com/in/abdul-jafarov-4123b537a",
+            "https://profile.hackthebox.com/profile/019d212c-c348-7008-9069-35beb7cd9b38"
+        ]
+    }
+    </script>
+    <script>document.documentElement.classList.remove('no-js');</script>
 </head>
 
-<body class="bg-[#0b0f17] text-slate-300 font-sans selection:bg-cyan-500/30 selection:text-cyan-300">
+<body>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+    <div class="bg-decor" aria-hidden="true"></div>
 
-    <!-- Interactive Neural Network Background Canvas -->
-    <canvas id="neural-canvas"></canvas>
-
-    <!-- Floating Navigation Bar -->
-    <header class="fixed top-0 left-0 w-full z-50 px-4 py-3 backdrop-blur-md bg-[#0b0f17]/75 border-b border-white/5 transition-all">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
-            
-            <!-- Logo -->
-            <a href="#hero" class="flex items-center gap-2 group text-white font-mono font-bold text-lg tracking-tight">
-                <span class="text-cyan-400 group-hover:text-rose-400 transition-colors">&lt;AJ/&gt;</span>
-                <span class="tracking-wider text-sm hidden sm:inline" data-i18n="hero_name">ABDUL JAFAROV</span>
+    <!-- ============================ HEADER ============================ -->
+    <header class="site-header" id="top">
+        <div class="container header-inner">
+            <a href="#hero" class="brand" aria-label="Abdul Jafarov — home">
+                <span class="brand-mark" aria-hidden="true">AJ</span>
+                <span class="brand-name" data-i18n="hero_name">Abdul Jafarov</span>
             </a>
 
-            <!-- Nav Links -->
-            <nav class="hidden md:flex items-center gap-6 font-mono text-xs uppercase tracking-wider">
-                <a href="#about" class="hover:text-cyan-400 transition-colors" data-i18n="nav_about">About</a>
-                <a href="#education" class="hover:text-cyan-400 transition-colors" data-i18n="nav_education">Education</a>
-                <a href="#expertise" class="hover:text-cyan-400 transition-colors" data-i18n="nav_expertise">Expertise</a>
-                <a href="#research-projects-section" class="hover:text-cyan-400 transition-colors" data-i18n="nav_research">Research</a>
-                <a href="#htb-badges" class="hover:text-rose-400 transition-colors" data-i18n="nav_htb">HTB Badges</a>
-                <a href="#contact" class="hover:text-cyan-400 transition-colors" data-i18n="nav_contact">Contact</a>
+            <nav class="nav" aria-label="Primary">
+                <a href="#about" data-i18n="nav_about">About</a>
+                <a href="#education" data-i18n="nav_education">Education</a>
+                <a href="#expertise" data-i18n="nav_expertise">Expertise</a>
+                <a href="#research" data-i18n="nav_research">Research & Projects</a>
+                <a href="#achievements" data-i18n="nav_htb">Achievements</a>
+                <a href="#contact" data-i18n="nav_contact">Contact</a>
             </nav>
 
-            <!-- Language Switcher -->
-            <div class="flex items-center gap-2">
-                <div class="flex items-center bg-black/40 border border-white/10 rounded-full p-1 font-mono text-xs text-white">
-                    <button class="lang-btn px-2.5 py-1 rounded-full transition-all" data-lang="tr">TR</button>
-                    <button class="lang-btn px-2.5 py-1 rounded-full transition-all" data-lang="en">EN</button>
-                    <button class="lang-btn px-2.5 py-1 rounded-full transition-all" data-lang="az">AZ</button>
+            <div class="header-actions">
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button type="button" class="lang-btn" data-lang="tr" aria-pressed="false">TR</button>
+                    <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+                    <button type="button" class="lang-btn" data-lang="az" aria-pressed="false">AZ</button>
                 </div>
+                <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
             </div>
         </div>
+        <div class="scroll-progress" aria-hidden="true"></div>
     </header>
 
-    <!-- Main Container -->
-    <main class="relative z-10 pt-20">
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#education" data-i18n="nav_education">Education</a>
+        <a href="#expertise" data-i18n="nav_expertise">Expertise</a>
+        <a href="#research" data-i18n="nav_research">Research & Projects</a>
+        <a href="#achievements" data-i18n="nav_htb">Achievements</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
 
-        <!-- ========================================== -->
-        <!-- HERO SECTION (CENTRIC AVATAR & TYPING BIO) -->
-        <!-- ========================================== -->
-        <section id="hero" class="min-h-[92vh] flex flex-col items-center justify-center text-center px-4 py-16 max-w-5xl mx-auto">
-            
-            <!-- Avatar Frame with Glow -->
-            <div class="mb-8 avatar-ring cursor-pointer">
-                <img src="assets/profile.jpg" alt="Abdul Jafarov" class="w-40 h-40 md:w-48 md:h-48 rounded-full object-cover border-4 border-[#0b0f17]" onerror="this.src='https://ui-avatars.com/api/?name=Abdul+Jafarov&background=00E5FF&color=000&size=200'">
-            </div>
+    <main id="main">
 
-            <!-- Top Pill Badge -->
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono text-xs font-semibold mb-4 tracking-wider uppercase">
-                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-                <span data-i18n="hero_badge">AI & CYBERSECURITY RESEARCHER</span>
-            </div>
+        <!-- ============================ HERO ============================ -->
+        <section id="hero" class="hero">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-copy">
+                        <span class="status-pill">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span data-i18n="hero_badge">AI & Cybersecurity Researcher</span>
+                        </span>
 
-            <!-- Name with Glitch Effect -->
-            <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold text-white font-mono tracking-tight mb-4 glitch-title" data-text="ABDUL JAFAROV" data-i18n="hero_name">
-                ABDUL JAFAROV
-            </h1>
+                        <h1 class="hero-title"><span data-i18n="hero_name">Abdul Jafarov</span><span class="accent-dot">.</span></h1>
 
-            <!-- Dynamic Typewriter Subtitle -->
-            <div class="text-lg md:text-2xl font-mono text-cyan-400 mb-6 h-8 flex items-center justify-center gap-1">
-                <span class="text-rose-400">&gt;</span>
-                <span id="typing-text"></span>
-                <span class="animate-pulse text-cyan-400">_</span>
-            </div>
+                        <p class="hero-role" aria-live="off">
+                            <span class="prompt" aria-hidden="true">&gt;</span>
+                            <span id="typing-text">AI & Cyber Security Researcher</span><span class="caret" aria-hidden="true"></span>
+                        </p>
 
-            <!-- Short Bio Sentence under profile photo -->
-            <p class="max-w-2xl text-slate-300 text-base md:text-lg mb-8 leading-relaxed font-light" data-i18n="hero_bio_short">
-                Araştırmaya, üretmeye ve öğrenmeye devam eden bir siber güvenlik araştırmacısı & hacker.
-            </p>
+                        <p class="hero-bio" data-i18n="hero_bio_short">
+                            Continuous learner, researcher, and builder exploring the intersection of Artificial Intelligence, Deep Learning, and Cybersecurity.
+                        </p>
 
-            <!-- Social Links / Badges Buttons -->
-            <div class="flex flex-wrap items-center justify-center gap-3 mb-10 text-xs font-mono">
-                <!-- HTB Profile Badge -->
-                <a href="https://profile.hackthebox.com/profile/019d212c-c348-7008-9069-35beb7cd9b38?utm_medium=copy_url" target="_blank" class="px-4 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition-all flex items-center gap-2">
-                    <i class="fa-solid fa-cube"></i> HTB Profile
-                </a>
+                        <div class="hero-ctas">
+                            <a href="#research" class="btn btn-primary">
+                                <i class="fa-solid fa-flask" aria-hidden="true"></i>
+                                <span data-i18n="btn_projects">Explore Research</span>
+                            </a>
+                            <a href="#contact" class="btn btn-ghost">
+                                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                                <span data-i18n="btn_contact">Contact</span>
+                            </a>
+                        </div>
 
-                <!-- GitHub -->
-                <a href="https://github.com/jafarov007" target="_blank" class="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-slate-200 hover:bg-white/10 transition-all flex items-center gap-2">
-                    <i class="fa-brands fa-github"></i> GitHub
-                </a>
-                <!-- LinkedIn -->
-                <a href="https://tr.linkedin.com/in/abdul-jafarov-4123b537a" target="_blank" class="px-4 py-2 rounded-lg bg-sky-500/10 border border-sky-500/30 text-sky-400 hover:bg-sky-500/20 transition-all flex items-center gap-2">
-                    <i class="fa-brands fa-linkedin"></i> LinkedIn
-                </a>
-            </div>
+                        <div class="hero-social">
+                            <a class="chip-link" href="https://profile.hackthebox.com/profile/019d212c-c348-7008-9069-35beb7cd9b38?utm_medium=copy_url" target="_blank" rel="noopener">
+                                <i class="fa-solid fa-cube" style="color: var(--emerald)" aria-hidden="true"></i> HTB Profile
+                            </a>
+                            <a class="chip-link" href="https://github.com/jafarov007" target="_blank" rel="noopener">
+                                <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                            </a>
+                            <a class="chip-link" href="https://tr.linkedin.com/in/abdul-jafarov-4123b537a" target="_blank" rel="noopener">
+                                <i class="fa-brands fa-linkedin" style="color: var(--sky)" aria-hidden="true"></i> LinkedIn
+                            </a>
+                        </div>
+                    </div>
 
-            <!-- Hero Action Buttons -->
-            <div class="flex flex-wrap items-center justify-center gap-4">
-                <a href="#research-projects-section" class="btn-neon-cyan">
-                    <i class="fa-solid fa-flask"></i> <span data-i18n="btn_projects">Explore Research</span>
-                </a>
-                <a href="#contact" class="btn-neon-red">
-                    <i class="fa-solid fa-terminal"></i> <span data-i18n="btn_contact">Contact</span>
-                </a>
-            </div>
+                    <figure class="portrait">
+                        <div class="portrait-frame">
+                            <picture>
+                                <source srcset="assets/profile.webp" type="image/webp">
+                                <img src="assets/profile.jpg" width="800" height="1000" alt="Portrait of Abdul Jafarov" fetchpriority="high">
+                            </picture>
+                        </div>
+                        <span class="portrait-badge"><i class="fa-brands fa-aws" aria-hidden="true"></i> Top 0.04% · HTB</span>
+                        <figcaption class="portrait-card">
+                            <span class="icon-box tint-cyan" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
+                            <span>
+                                <strong data-i18n="stat_degree">MSc Computer Engineering</strong>
+                                <span data-i18n="edu_msc_school">Düzce University / Advanced AI Research</span>
+                            </span>
+                        </figcaption>
+                    </figure>
+                </div>
 
-            <!-- Scroll Indicator -->
-            <div class="mt-16 animate-bounce text-slate-500 text-xs font-mono flex flex-col items-center gap-1">
-                <span>SCROLL DOWN</span>
-                <i class="fa-solid fa-chevron-down text-cyan-400"></i>
+                <dl class="stats reveal">
+                    <div class="stat">
+                        <dt class="sr-only">Publications</dt>
+                        <dd class="stat-value">2</dd>
+                        <dd class="stat-label" data-i18n="stat_pubs">Academic publications (GNN models)</dd>
+                    </div>
+                    <div class="stat">
+                        <dt class="sr-only">Hack The Box</dt>
+                        <dd class="stat-value">0.04<small>%</small></dd>
+                        <dd class="stat-label" data-i18n="stat_htb">Top global HTB users · AWS Fortress</dd>
+                    </div>
+                    <div class="stat">
+                        <dt class="sr-only">Metasploit</dt>
+                        <dd class="stat-value">#21616</dd>
+                        <dd class="stat-label" data-i18n="stat_msf">Metasploit Framework pull request</dd>
+                    </div>
+                    <div class="stat">
+                        <dt class="sr-only">ICPC</dt>
+                        <dd class="stat-value">NERC<small>’20</small></dd>
+                        <dd class="stat-label" data-i18n="stat_icpc">ICPC Northern Eurasia · Honorable Mention</dd>
+                    </div>
+                </dl>
             </div>
         </section>
 
+        <!-- ============================ ABOUT ============================ -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">01</span>
+                    <h2 class="section-title" data-i18n="sec_about_title">About Me</h2>
+                </div>
 
-        <!-- ========================================================= -->
-        <!-- PHASE 1: PINNED PROFILE LEFT + RIGHT CONTENT STREAM SCROLL -->
-        <!-- ========================================================= -->
-        <section id="split-section" class="max-w-7xl mx-auto px-4 pt-12 pb-4 relative">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                
-                <!-- LEFT COLUMN: PINNED PROFILE SIDEBAR -->
-                <div id="left-profile-sidebar" class="lg:col-span-4 w-full">
-                    <div class="glass-panel-light p-6 sticky top-24 space-y-6">
-                        <!-- Profile Card Header -->
-                        <div class="text-center">
-                            <div class="w-28 h-28 mx-auto mb-4 rounded-full overflow-hidden border-2 border-cyan-400/50 p-1 shadow-lg shadow-cyan-500/20">
-                                <img src="assets/profile.jpg" alt="Abdul Jafarov" class="w-full h-full object-cover rounded-full" onerror="this.src='https://ui-avatars.com/api/?name=Abdul+Jafarov&background=00E5FF&color=000&size=200'">
-                            </div>
-                            <h2 class="text-xl font-bold font-mono text-slate-900" data-i18n="hero_name">ABDUL JAFAROV</h2>
-                            <p class="text-xs text-cyan-600 font-mono mt-1 font-semibold">AI & Cyber Security Researcher</p>
-                        </div>
-
-                        <hr class="border-slate-200">
-
-                        <!-- Bio Paragraph -->
-                        <p class="text-xs text-slate-700 leading-relaxed font-normal" data-i18n="side_bio">
+                <div class="about-grid">
+                    <div class="reveal">
+                        <p class="about-lead" data-i18n="sec_about_desc">
+                            Passionate AI and Cybersecurity Engineer focused on developing explainable deep learning models for software vulnerability detection, automated exploit analysis, and hardware security. Blending academic research with hands-on offensive security.
+                        </p>
+                        <p class="about-secondary" data-i18n="side_bio">
                             AI & Cybersecurity Researcher | Hacker & Embedded Systems Enthusiast. Continuous learner, researcher, and builder.
                         </p>
 
-                        <!-- Publications / Research Highlight Box -->
-                        <div class="p-3.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30">
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <i class="fa-solid fa-book-open text-cyan-600 text-base"></i>
-                                <span class="font-mono text-xs font-bold text-cyan-800" data-i18n="side_htb_title">Araştırmalar & Açık Kaynak</span>
-                            </div>
-                            <p class="text-[11px] text-slate-700 font-mono leading-relaxed" data-i18n="side_htb_rarity">
-                                2 akademik yayın (GNN modelleri) · zafiyet tespiti ve açık kaynak projeler
-                            </p>
-                        </div>
-
-                        <!-- Quick Stats -->
-                        <div class="space-y-2 font-mono text-xs">
-                            <div class="text-[10px] text-slate-500 uppercase tracking-widest font-bold" data-i18n="side_quick_stats">QUICK STATS</div>
-                            <div class="flex items-center justify-between text-slate-700">
-                                <span>Degree:</span>
-                                <span class="text-cyan-700 font-bold" data-i18n="stat_degree">MSc Computer Eng.</span>
-                            </div>
-                            <div class="flex items-center justify-between text-slate-700">
-                                <span>Focus:</span>
-                                <span class="text-rose-700 font-bold" data-i18n="stat_specialty">Explainable AI & Sec</span>
-                            </div>
-                            <div class="flex items-center justify-between text-slate-700">
-                                <span>Languages:</span>
-                                <span class="text-emerald-700 font-bold">C/C++, Rust, Python, JS, PHP</span>
-                            </div>
-                        </div>
-
-                        <!-- Social Action Links -->
-                        <div class="pt-2 flex items-center justify-around text-slate-600 text-lg">
-                            <a href="https://github.com/jafarov007" target="_blank" class="hover:text-cyan-600 transition-colors" title="GitHub"><i class="fa-brands fa-github"></i></a>
-                            <a href="https://tr.linkedin.com/in/abdul-jafarov-4123b537a" target="_blank" class="hover:text-cyan-600 transition-colors" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                            <a href="https://profile.hackthebox.com/profile/019d212c-c348-7008-9069-35beb7cd9b38" target="_blank" class="hover:text-emerald-600 transition-colors" title="Hack The Box"><i class="fa-solid fa-cube"></i></a>
-                            <a href="mailto:jafarovabdul012@gmail.com" class="hover:text-rose-600 transition-colors" title="Email"><i class="fa-solid fa-envelope"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- RIGHT COLUMN: DETAILED CONTENT STREAM DECK -->
-                <div id="right-content-stream" class="lg:col-span-8 relative lg:min-h-[680px] space-y-6 lg:space-y-0">
-                    <!-- ABOUT + EDUCATION (combined first slot) -->
-                    <div id="about-block" class="w-full lg:absolute lg:top-0 lg:left-0 lg:right-0 space-y-4">
-
-                        <!-- ABOUT ME CARD -->
-                        <div id="about" class="glass-panel-light p-8">
-                            <h2 class="text-2xl font-bold font-mono text-cyan-600 mb-4 flex items-center gap-2" data-i18n="sec_about_title">
-                                &lt; About Me /&gt;
-                            </h2>
-                            <p class="text-slate-700 leading-relaxed font-normal text-sm md:text-base mb-6" data-i18n="sec_about_desc">
-                                Passionate AI and Cybersecurity Engineer focused on developing explainable deep learning models for software vulnerability detection, automated exploit analysis, and hardware security. Blending academic research with hands-on offensive security.
-                            </p>
-                            <!-- Core Pillars Badges -->
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center font-mono text-xs">
-                                <div class="p-3 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-800 font-bold">
-                                    <i class="fa-solid fa-brain text-lg block mb-1 text-cyan-600"></i>AI & GNNs
-                                </div>
-                                <div class="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-800 font-bold">
-                                    <i class="fa-solid fa-user-ninja text-lg block mb-1 text-rose-600"></i>Cyber Security
-                                </div>
-                                <div class="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 font-bold">
-                                    <i class="fa-solid fa-microchip text-lg block mb-1 text-emerald-600"></i>Embedded & Rust
-                                </div>
-                                <div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-800 font-bold">
-                                    <i class="fa-brands fa-python text-lg block mb-1 text-amber-600"></i>Python Tooling
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- EDUCATION CARD (directly below About) -->
-                        <div id="education" class="glass-panel-light p-8">
-                            <h2 class="text-2xl font-bold font-mono text-rose-600 mb-6 flex items-center gap-2" data-i18n="sec_edu_title">
-                                &lt; Education /&gt;
-                            </h2>
-                            <div class="relative border-l-2 border-rose-500/40 ml-3 space-y-8">
-                                <div class="relative pl-6 group">
-                                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-rose-500 shadow-lg shadow-rose-500/50 group-hover:scale-125 transition-transform"></div>
-                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                                        <h3 class="text-lg font-bold text-slate-900 font-mono" data-i18n="edu_msc_title">MSc in Computer Engineering</h3>
-                                        <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-rose-500/15 text-rose-800 font-bold border border-rose-500/30" data-i18n="edu_msc_date">2024 - 2026</span>
-                                    </div>
-                                    <div class="text-xs font-mono text-cyan-700 font-semibold mb-2" data-i18n="edu_msc_school">Düzce University / Advanced AI Research</div>
-                                    <p class="text-xs text-slate-700 leading-relaxed font-normal" data-i18n="edu_msc_desc">
-                                        Focusing on Graph Neural Networks, Transformer Architectures (CodeBERT, Gemma), and Multi-Modal AI models for vulnerability identification.
-                                    </p>
-                                </div>
-                                <div class="relative pl-6 group">
-                                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyan-500 shadow-lg shadow-cyan-500/50 group-hover:scale-125 transition-transform"></div>
-                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                                        <h3 class="text-lg font-bold text-slate-900 font-mono" data-i18n="edu_bsc_title">BSc in Information Technology</h3>
-                                        <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-cyan-500/15 text-cyan-800 font-bold border border-cyan-500/30" data-i18n="edu_bsc_date">2020 - 2024</span>
-                                    </div>
-                                    <div class="text-xs font-mono text-cyan-700 font-semibold mb-2" data-i18n="edu_bsc_school">Nakhchivan State University / Information Technology Department</div>
-                                    <p class="text-xs text-slate-700 leading-relaxed font-normal" data-i18n="edu_bsc_desc">
-                                        Core algorithms, operating systems, embedded hardware development, data structures, and network security protocols.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div><!-- end #about-block -->
-
-                    <!-- EXPERTISE & TECHNOLOGIES -->
-                    <div id="expertise" class="w-full lg:absolute lg:top-0 lg:left-0 lg:right-0">
-                        <div class="flex items-center justify-between mb-2">
-                            <h2 class="text-2xl font-bold font-mono text-emerald-600 flex items-center gap-2" data-i18n="sec_exp_title">
-                                &lt; Expertise & Tech Stack /&gt;
-                            </h2>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <!-- Card 1: AI & Deep Learning -->
-                            <div class="glass-panel-light p-6 space-y-3">
-                                <div class="flex items-center gap-3">
-                                    <div class="p-3 rounded-lg bg-cyan-500/20 text-cyan-700 text-xl font-bold">
-                                        <i class="fa-solid fa-brain"></i>
-                                    </div>
-                                    <h3 class="font-mono text-base font-bold text-slate-900" data-i18n="exp_ai_title">AI & Deep Learning</h3>
-                                </div>
-                                <p class="text-xs text-slate-700 leading-relaxed font-normal" data-i18n="exp_ai_desc">
-                                    Graphormer, GNNs, PyTorch, explainable AI (XAI) models for source code vulnerability discovery.
-                                </p>
-                                <div class="flex flex-wrap gap-1.5 pt-2">
-                                    <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-900 text-[10px] font-mono font-semibold">PyTorch</span>
-                                    <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-900 text-[10px] font-mono font-semibold">GNNs</span>
-                                    <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-900 text-[10px] font-mono font-semibold">Transformers</span>
-                                </div>
-                            </div>
-
-                            <!-- Card 2: Cyber Security -->
-                            <div class="glass-panel-light p-6 space-y-3">
-                                <div class="flex items-center gap-3">
-                                    <div class="p-3 rounded-lg bg-rose-500/20 text-rose-700 text-xl font-bold">
-                                        <i class="fa-solid fa-shield-halved"></i>
-                                    </div>
-                                    <h3 class="font-mono text-base font-bold text-slate-900" data-i18n="exp_sec_title">Cyber Security & Ethical Hacking</h3>
-                                </div>
-                                <p class="text-xs text-slate-700 leading-relaxed font-normal" data-i18n="exp_sec_desc">
-                                    Penetration testing, Metasploit module development, web security, SSRF/RCE exploit engineering.
-                                </p>
-                                <div class="flex flex-wrap gap-1.5 pt-2">
-                                    <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-900 text-[10px] font-mono font-semibold">Metasploit</span>
-                                    <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-900 text-[10px] font-mono font-semibold">HTB</span>
-                                    <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-900 text-[10px] font-mono font-semibold">Burp Suite</span>
-                                </div>
-                            </div>
-
-                            <!-- Card 3: Embedded Systems -->
-                            <div class="glass-panel-light p-6 space-y-3">
-                                <div class="flex items-center gap-3">
-                                    <div class="p-3 rounded-lg bg-emerald-500/20 text-emerald-700 text-xl font-bold">
-                                        <i class="fa-solid fa-microchip"></i>
-                                    </div>
-                                    <h3 class="font-mono text-base font-bold text-slate-900" data-i18n="exp_emb_title">Embedded Systems & Hardware</h3>
-                                </div>
-                                <p class="text-xs text-slate-700 leading-relaxed font-normal" data-i18n="exp_emb_desc">
-                                    C/C++, Rust, microcontrollers, low-level memory security, and firmware reverse engineering.
-                                </p>
-                                <div class="flex flex-wrap gap-1.5 pt-2">
-                                    <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-900 text-[10px] font-mono font-semibold">C/C++</span>
-                                    <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-900 text-[10px] font-mono font-semibold">Rust</span>
-                                    <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-900 text-[10px] font-mono font-semibold">ARM</span>
-                                </div>
-                            </div>
-
-                            <!-- Card 4: Python & Automation -->
-                            <div class="glass-panel-light p-6 space-y-3">
-                                <div class="flex items-center gap-3">
-                                    <div class="p-3 rounded-lg bg-amber-500/20 text-amber-700 text-xl font-bold">
-                                        <i class="fa-brands fa-python"></i>
-                                    </div>
-                                    <h3 class="font-mono text-base font-bold text-slate-900" data-i18n="exp_py_title">Python & System Automation</h3>
-                                </div>
-                                <p class="text-xs text-slate-700 leading-relaxed font-normal" data-i18n="exp_py_desc">
-                                    Automated security scanners, lab scenario development, custom CLI tools, data analysis scripts.
-                                </p>
-                                <div class="flex flex-wrap gap-1.5 pt-2">
-                                    <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-900 text-[10px] font-mono font-semibold">Python 3</span>
-                                    <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-900 text-[10px] font-mono font-semibold">Bash</span>
-                                    <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-900 text-[10px] font-mono font-semibold">Docker</span>
-                                </div>
-                            </div>
+                        <div class="pillars">
+                            <div class="pillar"><span class="icon-box tint-cyan" aria-hidden="true"><i class="fa-solid fa-brain"></i></span>AI & GNNs</div>
+                            <div class="pillar"><span class="icon-box tint-rose" aria-hidden="true"><i class="fa-solid fa-user-ninja"></i></span>Cyber Security</div>
+                            <div class="pillar"><span class="icon-box tint-emerald" aria-hidden="true"><i class="fa-solid fa-microchip"></i></span>Embedded & Rust</div>
+                            <div class="pillar"><span class="icon-box tint-amber" aria-hidden="true"><i class="fa-brands fa-python"></i></span>Python Tooling</div>
                         </div>
                     </div>
 
-                    <!-- ACHIEVEMENTS & CERTIFICATIONS SECTION -->
-                    <div id="htb-badges" class="glass-panel-light p-6 md:p-8 w-full lg:absolute lg:top-0 lg:left-0 lg:right-0 border border-amber-500/40 space-y-4">
-                        <div class="flex flex-wrap items-center justify-between gap-4 mb-2">
-                            <h2 class="text-2xl font-bold font-mono text-amber-600 flex items-center gap-2" data-i18n="sec_achieve_title">
-                                &lt; Achievements & Certifications /&gt;
-                            </h2>
-                            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-900 border border-amber-500/50 text-xs font-mono font-bold">Top Global Honor & Rank</span>
+                    <aside class="facts reveal">
+                        <div class="card">
+                            <div class="label" data-i18n="side_quick_stats">Quick Stats</div>
+                            <ul class="fact-list">
+                                <li><span class="k" data-i18n="lbl_degree">Degree</span><span class="v" data-i18n="stat_degree">MSc Computer Engineering</span></li>
+                                <li><span class="k" data-i18n="lbl_focus">Focus</span><span class="v" data-i18n="stat_specialty">Explainable AI & Security</span></li>
+                                <li><span class="k" data-i18n="lbl_languages">Languages</span><span class="v">C/C++, Rust, Python, JS, PHP</span></li>
+                            </ul>
                         </div>
-
-                        <!-- Card 1: HTB AWS Fortress -->
-                        <div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-xl bg-gradient-to-r from-amber-500/10 via-rose-500/10 to-cyan-500/10 border border-amber-500/30">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 flex items-center justify-center rounded-xl bg-amber-500/20 border border-amber-400/40 shadow-lg shadow-amber-500/20">
-                                <i class="fa-brands fa-aws text-4xl text-amber-600 animate-pulse"></i>
-                            </div>
-                            <div class="space-y-1 text-center sm:text-left flex-1">
-                                <div class="text-[10px] font-mono text-amber-700 font-bold uppercase tracking-widest">HACK THE BOX BADGE • EARNED 04 APR 2026</div>
-                                <h3 class="text-base font-bold text-slate-900 font-mono" data-i18n="htb_aws_title">Respected by AWS — AWS Fortress</h3>
-                                <p class="text-xs text-slate-700 leading-relaxed font-normal" data-i18n="htb_aws_desc">
-                                    Completed the AWS Fortress challenge on Hack The Box. Placed among the top 0.04% of global users.
-                                </p>
-                                <div class="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                                    <a href="https://labs.hackthebox.com/achievement/badge/3304698/163" target="_blank" class="px-3 py-1 rounded bg-amber-500 text-black font-mono font-bold text-[11px] hover:bg-amber-400 transition-colors flex items-center gap-1.5">
-                                        <i class="fa-solid fa-award"></i> <span data-i18n="htb_view_badge">Verify HTB</span>
-                                    </a>
-                                    <a href="https://profile.hackthebox.com/profile/019d212c-c348-7008-9069-35beb7cd9b38?utm_medium=copy_url" target="_blank" class="px-3 py-1 rounded bg-slate-900 border border-slate-700 text-slate-100 font-mono text-[11px] hover:border-amber-400/50 transition-colors flex items-center gap-1.5">
-                                        <i class="fa-solid fa-cube text-emerald-400"></i> <span data-i18n="htb_view_profile">HTB Profile</span>
-                                    </a>
-                                </div>
+                        <div class="card highlight-box">
+                            <span class="icon-box tint-cyan" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
+                            <div>
+                                <h3 data-i18n="side_htb_title">Research & Open Source</h3>
+                                <p data-i18n="side_htb_rarity">2 academic papers (GNN models) · vulnerability detection & open source projects</p>
                             </div>
                         </div>
-
-                        <!-- Card 2: ICPC Northern Eurasia Finals -->
-                        <div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-xl bg-gradient-to-r from-sky-500/10 via-cyan-500/10 to-indigo-500/10 border border-sky-500/30">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 flex items-center justify-center rounded-xl bg-sky-500/20 border border-sky-400/40 shadow-lg shadow-sky-500/20">
-                                <i class="fa-solid fa-trophy text-3xl text-sky-600"></i>
-                            </div>
-                            <div class="space-y-1 text-center sm:text-left flex-1">
-                                <div class="text-[10px] font-mono text-sky-700 font-bold uppercase tracking-widest">COMPETITIVE PROGRAMMING • 13 DEC 2020</div>
-                                <h3 class="text-base font-bold text-slate-900 font-mono" data-i18n="icpc_title">ICPC Northern Eurasia Finals — Honorable Mention</h3>
-                                <p class="text-xs text-slate-700 leading-relaxed font-normal" data-i18n="icpc_desc">
-                                    ICPC Kuzey Avrasya Bölge Finallerinde (NERC 2020) karmaşık algoritma ve veri yapıları problemlerini çözerek Onur Derecesi (Honorable Mention) kazandı.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
+                    </aside>
                 </div>
             </div>
         </section>
 
-
-        <!-- ========================================================= -->
-        <!-- PHASE 2: 3D ROTATE & SLIDE SECTION (RESEARCH & PUBLICATIONS) -->
-        <!-- ========================================================= -->
-        <section id="research-projects-section" class="max-w-7xl mx-auto px-4 pt-6 pb-16 perspective-1000">
-            <div class="glass-panel p-8 md:p-12 space-y-10 border-cyan-500/40 shadow-2xl shadow-cyan-500/10">
-                
-                <!-- Section Header -->
-                <div class="text-center max-w-3xl mx-auto space-y-3">
-                    <span class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono text-xs">ACADEMIC & OPEN SOURCE</span>
-                    <h2 class="text-3xl md:text-4xl font-extrabold text-white font-mono" data-i18n="sec_pub_title">
-                        &lt; Research & Publications /&gt;
-                    </h2>
-                    <p class="text-xs md:text-sm text-slate-400 font-mono">
-                        Pioneering deep learning approaches for explainable vulnerability identification and exploit module development.
-                    </p>
+        <!-- ============================ EDUCATION ============================ -->
+        <section id="education" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">02</span>
+                    <h2 class="section-title" data-i18n="sec_edu_title">Education</h2>
                 </div>
 
-                <!-- Cards Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    
-                    <!-- Paper 1: Graphormer & CodeBERT Hybrid (Conference) -->
-                    <div class="glass-panel-light p-6 space-y-4 hover:border-cyan-400 transition-all flex flex-col justify-between">
-                        <div class="space-y-3">
-                            <div class="flex items-center justify-between">
-                                <span class="px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-800 font-mono text-[10px] font-bold tracking-wider" data-i18n="pub_badge_conf">INTERNATIONAL CONFERENCE</span>
-                                <i class="fa-solid fa-scroll text-cyan-600 text-lg"></i>
+                <ol class="timeline">
+                    <li class="timeline-item reveal">
+                        <span class="icon-box tint-cyan" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
+                        <div class="card">
+                            <div class="timeline-head">
+                                <h3 data-i18n="edu_msc_title">MSc in Computer Engineering</h3>
+                                <span class="date-badge" data-i18n="edu_msc_date">2024 - 2026</span>
                             </div>
-                            <h3 class="text-lg font-bold text-slate-900 font-mono leading-snug" data-i18n="pub_conf_title">
-                                Graphormer and CodeBERT-Based Hybrid Vulnerability Detection
-                            </h3>
-                            <p class="text-xs text-slate-700 leading-relaxed font-normal" data-i18n="pub_conf_desc">
-                                Novel hybrid model leveraging Graphormer structure-aware embeddings and CodeBERT token semantics to detect deep security flaws in source code.
-                            </p>
+                            <div class="timeline-school" data-i18n="edu_msc_school">Düzce University / Advanced AI Research</div>
+                            <p data-i18n="edu_msc_desc">Focusing on Graph Neural Networks, Transformer Architectures (CodeBERT, Gemma), and Multi-Modal AI models for vulnerability identification.</p>
                         </div>
-                        <div class="pt-4 border-t border-slate-200 flex items-center justify-between text-xs font-mono text-slate-600">
-                            <span><i class="fa-solid fa-code-commit text-cyan-600"></i> Hybrid GNN+NLP</span>
-                            <span class="text-cyan-700 font-bold">Peer Reviewed</span>
+                    </li>
+                    <li class="timeline-item reveal">
+                        <span class="icon-box tint-sky" aria-hidden="true"><i class="fa-solid fa-building-columns"></i></span>
+                        <div class="card">
+                            <div class="timeline-head">
+                                <h3 data-i18n="edu_bsc_title">BSc in Information Technology</h3>
+                                <span class="date-badge" data-i18n="edu_bsc_date">2020 - 2024</span>
+                            </div>
+                            <div class="timeline-school" data-i18n="edu_bsc_school">Nakhchivan State University / Information Technology Department</div>
+                            <p data-i18n="edu_bsc_desc">Core algorithms, operating systems, embedded hardware development, data structures, and network security protocols.</p>
                         </div>
-                    </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
 
-                    <!-- Paper 2: VuldGemma (Journal / Paper) -->
-                    <div class="glass-panel-light p-6 space-y-4 hover:border-rose-400 transition-all flex flex-col justify-between">
-                        <div class="space-y-3">
-                            <div class="flex items-center justify-between">
-                                <span class="px-2.5 py-1 rounded bg-rose-500/20 text-rose-800 font-mono text-[10px] font-bold tracking-wider" data-i18n="pub_badge_journal">RESEARCH PAPER</span>
-                                <i class="fa-solid fa-book-bookmark text-rose-600 text-lg"></i>
-                            </div>
-                            <h3 class="text-lg font-bold text-slate-900 font-mono leading-snug" data-i18n="pub_journal_title">
-                                VuldGemma: An Explainable Multi-Modal Approach for Software Vulnerability Detection
-                            </h3>
-                            <p class="text-xs text-slate-700 leading-relaxed font-normal" data-i18n="pub_journal_desc">
-                                Multi-modal explainable LLM/GNN framework providing precise attention heatmaps and evidence graphs for vulnerability predictions.
-                            </p>
-                        </div>
-                        <div class="pt-4 border-t border-slate-200 flex items-center justify-between text-xs font-mono text-slate-600">
-                            <span><i class="fa-solid fa-eye text-rose-600"></i> Explainable AI (XAI)</span>
-                            <span class="text-rose-700 font-bold">Multi-Modal</span>
-                        </div>
-                    </div>
+        <!-- ============================ EXPERTISE ============================ -->
+        <section id="expertise" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">03</span>
+                    <h2 class="section-title" data-i18n="sec_exp_title">Expertise & Technologies</h2>
+                </div>
 
-                    <!-- Project 3: Flowise RCE Metasploit Module with Official Rapid7 Links -->
-                    <div class="glass-panel-light p-6 space-y-4 hover:border-emerald-400 transition-all flex flex-col justify-between">
-                        <div class="space-y-3">
-                            <div class="flex items-center justify-between">
-                                <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-800 font-mono text-[10px] font-bold tracking-wider" data-i18n="proj_badge_metasploit">METASPLOIT MODULE • PR #21616</span>
-                                <i class="fa-solid fa-terminal text-emerald-600 text-lg"></i>
-                            </div>
-                            <h3 class="text-lg font-bold text-slate-900 font-mono leading-snug" data-i18n="proj_flowise_title">
-                                Flowise RCE Module & Session Security (Metasploit PR #21616)
-                            </h3>
-                            <p class="text-xs text-slate-700 leading-relaxed font-normal" data-i18n="proj_flowise_desc">
-                                Official Metasploit Framework exploit module (Pull Request #21616) targeting authenticated RCE and session security bypass vectors.
-                            </p>
+                <div class="grid-2">
+                    <article class="card card-interactive exp-card reveal">
+                        <div class="exp-card-head">
+                            <span class="icon-box tint-cyan" aria-hidden="true"><i class="fa-solid fa-brain"></i></span>
+                            <h3 data-i18n="exp_ai_title">AI & Deep Learning</h3>
                         </div>
-                        <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <a href="https://github.com/rapid7/metasploit-framework/pull/21616" target="_blank" class="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-800 border border-emerald-500/30 text-[11px] font-bold hover:bg-emerald-500/20 transition-colors flex items-center gap-1.5" data-i18n="proj_flowise_link_pr">
-                                    <i class="fa-brands fa-github text-emerald-700"></i> GitHub PR #21616 <i class="fa-solid fa-external-link-alt text-[9px]"></i>
-                                </a>
-                                <a href="https://www.rapid7.com/db/modules/exploit/multi/http/flowise_mcp_rce/" target="_blank" class="px-2.5 py-1 rounded bg-cyan-500/10 text-cyan-800 border border-cyan-500/30 text-[11px] font-bold hover:bg-cyan-500/20 transition-colors flex items-center gap-1.5" data-i18n="proj_flowise_link_db">
-                                    <i class="fa-solid fa-database text-cyan-700"></i> Rapid7 VeDB <i class="fa-solid fa-external-link-alt text-[9px]"></i>
-                                </a>
-                                <a href="https://www.rapid7.com/blog/post/pt-metasploit-wrap-up-payloads-exploits-scanners/" target="_blank" class="px-2.5 py-1 rounded bg-rose-500/10 text-rose-800 border border-rose-500/30 text-[11px] font-bold hover:bg-rose-500/20 transition-colors flex items-center gap-1.5" data-i18n="proj_flowise_link_blog">
-                                    <i class="fa-solid fa-newspaper text-rose-700"></i> Rapid7 Release Wrap-Up <i class="fa-solid fa-external-link-alt text-[9px]"></i>
-                                </a>
-                            </div>
-                            <span class="text-slate-600 font-semibold text-[11px] shrink-0">Exploit Module</span>
-                        </div>
-                    </div>
+                        <p data-i18n="exp_ai_desc">Graphormer, GNNs, PyTorch, explainable AI (XAI) models for source code vulnerability discovery.</p>
+                        <div class="tags"><span class="tag">PyTorch</span><span class="tag">GNNs</span><span class="tag">Transformers</span></div>
+                    </article>
 
-                    <!-- Project 4: JafarovSecLab -->
-                    <div class="glass-panel-light p-6 space-y-4 hover:border-amber-400 transition-all flex flex-col justify-between">
-                        <div class="space-y-3">
-                            <div class="flex items-center justify-between">
-                                <span class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-900 font-mono text-[10px] font-bold tracking-wider" data-i18n="proj_badge_lab">CYBER SECURITY LAB</span>
-                                <i class="fa-solid fa-vial text-amber-600 text-lg"></i>
-                            </div>
-                            <h3 class="text-lg font-bold text-slate-900 font-mono leading-snug" data-i18n="proj_lab_title">
-                                JafarovSecLab — İnteraktif Zafiyet Laboratuvarı
-                            </h3>
-                            <p class="text-xs text-slate-700 leading-relaxed font-normal" data-i18n="proj_lab_desc">
-                                XSS, IDOR, SSRF, SSTI ve diğer web zafiyet senaryolarını içeren çok modüllü güvenlik laboratuvarı.
-                            </p>
+                    <article class="card card-interactive exp-card reveal">
+                        <div class="exp-card-head">
+                            <span class="icon-box tint-rose" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+                            <h3 data-i18n="exp_sec_title">Cyber Security & Ethical Hacking</h3>
                         </div>
-                        <div class="pt-4 border-t border-slate-200 flex items-center justify-between text-xs font-mono text-slate-600">
-                            <span><i class="fa-solid fa-flask text-amber-600"></i> Multi-Scenario Lab</span>
-                            <span class="text-amber-700 font-bold">SecLab Suite</span>
-                        </div>
-                    </div>
+                        <p data-i18n="exp_sec_desc">Penetration testing, Metasploit module development, web security, SSRF/RCE exploit engineering.</p>
+                        <div class="tags"><span class="tag">Metasploit</span><span class="tag">HTB</span><span class="tag">Burp Suite</span></div>
+                    </article>
 
+                    <article class="card card-interactive exp-card reveal">
+                        <div class="exp-card-head">
+                            <span class="icon-box tint-emerald" aria-hidden="true"><i class="fa-solid fa-microchip"></i></span>
+                            <h3 data-i18n="exp_emb_title">Embedded Systems & Hardware</h3>
+                        </div>
+                        <p data-i18n="exp_emb_desc">C/C++, Rust, microcontrollers, low-level memory security, and firmware reverse engineering.</p>
+                        <div class="tags"><span class="tag">C/C++</span><span class="tag">Rust</span><span class="tag">ARM</span></div>
+                    </article>
+
+                    <article class="card card-interactive exp-card reveal">
+                        <div class="exp-card-head">
+                            <span class="icon-box tint-amber" aria-hidden="true"><i class="fa-brands fa-python"></i></span>
+                            <h3 data-i18n="exp_py_title">Python & System Automation</h3>
+                        </div>
+                        <p data-i18n="exp_py_desc">Automated security scanners, lab scenario development, custom CLI tools, data analysis scripts.</p>
+                        <div class="tags"><span class="tag">Python 3</span><span class="tag">Bash</span><span class="tag">Docker</span></div>
+                    </article>
                 </div>
             </div>
         </section>
 
-
-        <!-- ========================================================= -->
-        <!-- INTERACTIVE HACKER TERMINAL & CONTACT CENTER SECTION -->
-        <!-- ========================================================= -->
-        <section id="contact" class="max-w-5xl mx-auto px-4 py-20 gsap-reveal space-y-8">
-            
-            <h2 class="text-3xl font-extrabold text-center font-mono text-cyan-400" data-i18n="sec_contact_title">
-                &lt; Interactive Terminal & Contact /&gt;
-            </h2>
-
-            <!-- Terminal Window (Full Width & Responsive) -->
-            <div class="terminal-window flex flex-col">
-                <div class="terminal-header">
-                    <div class="flex items-center gap-2">
-                        <span class="terminal-dot bg-rose-500"></span>
-                        <span class="terminal-dot bg-amber-500"></span>
-                        <span class="terminal-dot bg-emerald-500"></span>
-                        <span class="ml-2 text-xs text-slate-400 font-mono">jafarov007@sec-lab:~</span>
-                    </div>
-                    <span class="text-[10px] text-cyan-400/80 font-mono">bash 5.2</span>
+        <!-- ============================ RESEARCH ============================ -->
+        <section id="research" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">04 · <span data-i18n="pub_eyebrow">Academic & Open Source</span></span>
+                    <h2 class="section-title" data-i18n="sec_pub_title">Research & Publications</h2>
+                    <p class="section-sub" data-i18n="pub_sub">Pioneering deep learning approaches for explainable vulnerability identification and exploit module development.</p>
                 </div>
 
-                <!-- Output Screen -->
-                <div id="terminal-output" class="p-5 flex-1 min-h-[220px] max-h-[320px] overflow-y-auto font-mono text-xs text-slate-300 space-y-2">
-                    <div class="text-cyan-400" data-i18n="term_welcome">Type 'help' or 'contact' to interact with JafarovSecLab Terminal CLI.</div>
-                    <div class="text-slate-500 text-[11px]" data-i18n="term_prompt_hint">Commands: help | skills | htb | publications | contact | clear</div>
-                </div>
+                <div class="grid-2">
+                    <!-- Paper 1 -->
+                    <article class="card card-interactive research-card reveal">
+                        <div class="research-top">
+                            <span class="kind-badge is-cyan" data-i18n="pub_badge_conf">International Conference</span>
+                            <i class="fa-solid fa-scroll" style="color: var(--accent)" aria-hidden="true"></i>
+                        </div>
+                        <h3 data-i18n="pub_conf_title">Graphormer and CodeBERT-Based Hybrid Vulnerability Detection</h3>
+                        <p data-i18n="pub_conf_desc">Novel hybrid model leveraging Graphormer structure-aware embeddings and CodeBERT token semantics to detect deep security flaws in source code.</p>
+                        <div class="research-foot">
+                            <span class="meta"><i class="fa-solid fa-code-commit" aria-hidden="true"></i> Hybrid GNN+NLP</span>
+                            <span class="meta-strong" data-i18n="pub_peer">Peer Reviewed</span>
+                        </div>
+                    </article>
 
-                <!-- Input Form -->
-                <form id="terminal-form" class="p-2.5 sm:p-3 bg-black/60 border-t border-white/10 flex items-center justify-between gap-2 font-mono text-xs w-full">
-                    <span class="text-rose-400 font-bold shrink-0 text-[11px] sm:text-xs">
-                        <span class="hidden sm:inline">jafarov007@sec-lab:~$</span>
-                        <span class="sm:hidden">jafarov007:~$</span>
-                    </span>
-                    <input type="text" id="terminal-input" autocomplete="off" placeholder="type a command (e.g. help, skills)..." class="flex-1 min-w-0 bg-transparent text-cyan-300 outline-none text-[11px] sm:text-xs">
-                    <button type="submit" class="shrink-0 ml-auto px-3 py-1 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-[10px] sm:text-[11px] hover:bg-cyan-500/40 transition-colors whitespace-nowrap">
-                        Exec ⏎
-                    </button>
-                </form>
+                    <!-- Paper 2 -->
+                    <article class="card card-interactive research-card reveal">
+                        <div class="research-top">
+                            <span class="kind-badge is-rose" data-i18n="pub_badge_journal">Research Paper</span>
+                            <i class="fa-solid fa-book-bookmark" style="color: var(--rose)" aria-hidden="true"></i>
+                        </div>
+                        <h3 data-i18n="pub_journal_title">VuldGemma: An Explainable Multi-Modal Approach for Software Vulnerability Detection</h3>
+                        <p data-i18n="pub_journal_desc">Multi-modal explainable LLM/GNN framework providing precise attention heatmaps and evidence graphs for vulnerability predictions.</p>
+                        <div class="research-foot">
+                            <span class="meta"><i class="fa-solid fa-eye" aria-hidden="true"></i> Explainable AI (XAI) · Multi-Modal</span>
+                            <a class="text-link" href="https://github.com/jafarov007/VuldGemma" target="_blank" rel="noopener">
+                                <i class="fa-brands fa-github" aria-hidden="true"></i> <span data-i18n="link_source">Source code</span> <i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Metasploit -->
+                    <article class="card card-interactive research-card reveal">
+                        <div class="research-top">
+                            <span class="kind-badge is-emerald" data-i18n="proj_badge_metasploit">Metasploit Module • PR #21616</span>
+                            <i class="fa-solid fa-terminal" style="color: var(--emerald)" aria-hidden="true"></i>
+                        </div>
+                        <h3 data-i18n="proj_flowise_title">Flowise RCE Module & Session Security (Metasploit PR #21616)</h3>
+                        <p data-i18n="proj_flowise_desc">Official Metasploit Framework exploit module (Pull Request #21616) targeting authenticated RCE and session security bypass vectors.</p>
+                        <div class="research-foot">
+                            <div class="research-links">
+                                <a class="text-link" href="https://github.com/rapid7/metasploit-framework/pull/21616" target="_blank" rel="noopener">
+                                    <i class="fa-brands fa-github" aria-hidden="true"></i> <span data-i18n="proj_flowise_link_pr">GitHub PR #21616</span> <i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i>
+                                </a>
+                                <a class="text-link" href="https://www.rapid7.com/db/modules/exploit/multi/http/flowise_mcp_rce/" target="_blank" rel="noopener">
+                                    <i class="fa-solid fa-database" aria-hidden="true"></i> <span data-i18n="proj_flowise_link_db">Rapid7 VeDB</span> <i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i>
+                                </a>
+                                <a class="text-link" href="https://www.rapid7.com/blog/post/pt-metasploit-wrap-up-payloads-exploits-scanners/" target="_blank" rel="noopener">
+                                    <i class="fa-solid fa-newspaper" aria-hidden="true"></i> <span data-i18n="proj_flowise_link_blog">Rapid7 Release Wrap-Up</span> <i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                            <span class="meta-strong">Exploit Module</span>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: SecLab -->
+                    <article class="card card-interactive research-card reveal">
+                        <div class="research-top">
+                            <span class="kind-badge is-amber" data-i18n="proj_badge_lab">Cyber Security Lab</span>
+                            <i class="fa-solid fa-vial" style="color: var(--amber)" aria-hidden="true"></i>
+                        </div>
+                        <h3 data-i18n="proj_lab_title">JafarovSecLab — Interactive Exploitation Suite</h3>
+                        <p data-i18n="proj_lab_desc">Comprehensive multi-scenario laboratory featuring XSS, IDOR, SSRF, SSTI, and privilege escalation vectors.</p>
+                        <div class="research-foot">
+                            <span class="meta"><i class="fa-solid fa-flask" aria-hidden="true"></i> Multi-Scenario Lab · SecLab Suite</span>
+                            <a class="text-link" href="https://github.com/jafarov007/jafarovseclab" target="_blank" rel="noopener">
+                                <i class="fa-brands fa-github" aria-hidden="true"></i> <span data-i18n="link_source">Source code</span> <i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
             </div>
-
-            <!-- Direct Contact & Social Links Bar -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
-                <!-- Email Card -->
-                <div class="glass-panel p-5 text-center space-y-2">
-                    <i class="fa-solid fa-envelope text-2xl text-rose-400"></i>
-                    <div class="text-white font-bold">Email Address</div>
-                    <a href="mailto:jafarovabdul012@gmail.com" class="text-cyan-400 hover:underline block truncate">jafarovabdul012@gmail.com</a>
-                </div>
-
-                <!-- GitHub Card -->
-                <div class="glass-panel p-5 text-center space-y-2">
-                    <i class="fa-brands fa-github text-2xl text-slate-200"></i>
-                    <div class="text-white font-bold">GitHub Repository</div>
-                    <a href="https://github.com/jafarov007" target="_blank" class="text-cyan-400 hover:underline block truncate">github.com/jafarov007</a>
-                </div>
-
-                <!-- LinkedIn Card -->
-                <div class="glass-panel p-5 text-center space-y-2">
-                    <i class="fa-brands fa-linkedin text-2xl text-sky-400"></i>
-                    <div class="text-white font-bold">LinkedIn Profile</div>
-                    <a href="https://tr.linkedin.com/in/abdul-jafarov-4123b537a" target="_blank" class="text-cyan-400 hover:underline block truncate">linkedin.com/in/abdul-jafarov</a>
-                </div>
-            </div>
-
         </section>
 
-        <!-- Footer -->
-        <footer class="border-t border-white/10 py-10 text-center font-mono text-xs text-slate-500">
-            <p data-i18n="footer_copy">© 2026 Abdul Jafarov. Engineered for GitHub Pages.</p>
-        </footer>
+        <!-- ============================ ACHIEVEMENTS ============================ -->
+        <section id="achievements" class="section">
+            <div class="container">
+                <div class="section-head-row">
+                    <div class="section-head reveal">
+                        <span class="eyebrow">05</span>
+                        <h2 class="section-title" data-i18n="sec_achieve_title">Achievements & Certifications</h2>
+                    </div>
+                    <span class="honor-pill reveal"><i class="fa-solid fa-medal" aria-hidden="true"></i> <span data-i18n="achieve_pill">Top Global Honor & Rank</span></span>
+                </div>
 
+                <div class="achievements">
+                    <article class="card achievement achievement-featured reveal">
+                        <span class="icon-box tint-amber" aria-hidden="true"><i class="fa-brands fa-aws"></i></span>
+                        <div>
+                            <div class="achievement-meta" data-i18n="htb_meta">Hack The Box Badge · Earned 04 Apr 2026</div>
+                            <h3 data-i18n="htb_aws_title">Respected by AWS — AWS Fortress Completed</h3>
+                            <p data-i18n="htb_aws_desc">Completed the AWS Fortress challenge on Hack The Box. Placed among the top 0.04% of global users.</p>
+                            <div class="achievement-actions">
+                                <a href="https://labs.hackthebox.com/achievement/badge/3304698/163" target="_blank" rel="noopener" class="btn btn-primary" style="min-height:42px">
+                                    <i class="fa-solid fa-award" aria-hidden="true"></i> <span data-i18n="htb_view_badge">Verify HTB</span>
+                                </a>
+                                <a href="https://profile.hackthebox.com/profile/019d212c-c348-7008-9069-35beb7cd9b38?utm_medium=copy_url" target="_blank" rel="noopener" class="btn btn-ghost" style="min-height:42px">
+                                    <i class="fa-solid fa-cube" style="color: var(--emerald)" aria-hidden="true"></i> <span data-i18n="htb_view_profile">HTB Profile</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card achievement reveal">
+                        <span class="icon-box tint-sky" aria-hidden="true"><i class="fa-solid fa-trophy"></i></span>
+                        <div>
+                            <div class="achievement-meta" data-i18n="icpc_meta">Competitive Programming · 13 Dec 2020</div>
+                            <h3 data-i18n="icpc_title">ICPC Northern Eurasia Finals — Honorable Mention</h3>
+                            <p data-i18n="icpc_desc">Awarded Honorable Mention in the 2020 ICPC Northern Eurasia Regional Finals for advanced algorithmic problem solving and competitive programming.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================ CONTACT ============================ -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">06</span>
+                    <h2 class="section-title" data-i18n="sec_contact_title">Interactive Terminal & Contact</h2>
+                    <p class="section-sub" data-i18n="contact_sub">Reach out by email or social profiles — or explore the interactive terminal below.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="terminal reveal">
+                        <div class="terminal-bar">
+                            <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                            <span class="terminal-title">jafarov007@sec-lab:~</span>
+                            <span class="terminal-shell">bash 5.2</span>
+                        </div>
+                        <div id="terminal-output" class="terminal-output" role="log" aria-live="polite">
+                            <div class="t-line t-accent" data-i18n="term_welcome">Type 'help' or 'contact' to interact with JafarovSecLab Terminal CLI.</div>
+                            <div class="t-line t-muted" data-i18n="term_prompt_hint">Commands: help | skills | htb | publications | contact | clear</div>
+                        </div>
+                        <div class="terminal-chips" aria-label="Quick commands">
+                            <button type="button" data-cmd="whoami">whoami</button>
+                            <button type="button" data-cmd="skills">skills</button>
+                            <button type="button" data-cmd="htb">htb</button>
+                            <button type="button" data-cmd="publications">publications</button>
+                            <button type="button" data-cmd="contact">contact</button>
+                        </div>
+                        <form id="terminal-form" class="terminal-form" autocomplete="off">
+                            <label for="terminal-input"><span class="long">jafarov007@sec-lab:~$</span><span class="short">~$</span></label>
+                            <input type="text" id="terminal-input" spellcheck="false" placeholder="type a command (e.g. help, skills)..." data-i18n-placeholder="term_placeholder">
+                            <button type="submit">Exec ⏎</button>
+                        </form>
+                    </div>
+
+                    <div class="contact-list reveal">
+                        <a class="contact-item" href="mailto:jafarovabdul012@gmail.com">
+                            <span class="icon-box tint-rose" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+                            <span class="meta"><span class="k" data-i18n="lbl_email">Email Address</span><span class="v">jafarovabdul012@gmail.com</span></span>
+                            <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
+                        </a>
+                        <a class="contact-item" href="https://github.com/jafarov007" target="_blank" rel="noopener">
+                            <span class="icon-box" aria-hidden="true" style="color: var(--text)"><i class="fa-brands fa-github"></i></span>
+                            <span class="meta"><span class="k">GitHub</span><span class="v">github.com/jafarov007</span></span>
+                            <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
+                        </a>
+                        <a class="contact-item" href="https://tr.linkedin.com/in/abdul-jafarov-4123b537a" target="_blank" rel="noopener">
+                            <span class="icon-box tint-sky" aria-hidden="true"><i class="fa-brands fa-linkedin"></i></span>
+                            <span class="meta"><span class="k">LinkedIn</span><span class="v">linkedin.com/in/abdul-jafarov</span></span>
+                            <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
+                        </a>
+                        <a class="contact-item" href="https://profile.hackthebox.com/profile/019d212c-c348-7008-9069-35beb7cd9b38" target="_blank" rel="noopener">
+                            <span class="icon-box tint-emerald" aria-hidden="true"><i class="fa-solid fa-cube"></i></span>
+                            <span class="meta"><span class="k">Hack The Box</span><span class="v">HTB Profile</span></span>
+                            <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- Lenis Smooth Scroll CDN JS -->
-    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <!-- ============================ FOOTER ============================ -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p data-i18n="footer_copy">© 2026 Abdul Jafarov. Engineered for GitHub Pages.</p>
+            <div class="footer-social">
+                <a href="https://github.com/jafarov007" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                <a href="https://tr.linkedin.com/in/abdul-jafarov-4123b537a" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+                <a href="https://profile.hackthebox.com/profile/019d212c-c348-7008-9069-35beb7cd9b38" target="_blank" rel="noopener" aria-label="Hack The Box"><i class="fa-solid fa-cube" aria-hidden="true"></i></a>
+                <a href="mailto:jafarovabdul012@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+            </div>
+            <a href="#hero" class="back-top"><span data-i18n="footer_top">Back to top</span> <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+        </div>
+    </footer>
 
-    <!-- GSAP & ScrollTrigger CDN JS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-    <!-- Custom Main JS -->
-    <script src="js/main.js"></script>
+    <script src="js/main.js" defer></script>
 </body>
-
 </html>
