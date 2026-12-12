@@ -743,9 +743,10 @@ ul { list-style: none; }
             opacity: 1; transform: none; filter: none;
             transition: box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
             --rv: translate3d(0, 44px, 0);
-            animation: rvIn linear both;
+            /* Spread over a longer stretch of scroll and ease out, so the motion is clearly visible */
+            animation: rvIn cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
             animation-timeline: view();
-            animation-range: entry 0% entry 240px;
+            animation-range: cover 5% cover 45%;
         }
         .sda .reveal[data-reveal="left"], .sda .reveal[data-reveal="tilt-left"] { --rv: translate3d(-48px, 0, 0); }
         .sda .reveal[data-reveal="right"], .sda .reveal[data-reveal="tilt-right"] { --rv: translate3d(48px, 0, 0); }

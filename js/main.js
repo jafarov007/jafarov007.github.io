@@ -518,12 +518,6 @@
     } else if (cssDriven) {
         // CSS animates the cards with the scroll itself; JS only handles the title wipe and the counters
         revealEls.forEach(el => el.classList.add('is-visible', 'is-done'));
-        // Short elements finish the moment they are fully on screen; tall ones after 240px of travel
-        const fitRanges = () => revealEls.forEach(el => {
-            el.style.animationRangeEnd = el.offsetHeight < 240 ? 'entry 100%' : '';
-        });
-        fitRanges();
-        window.addEventListener('resize', fitRanges);
         const ioLite = new IntersectionObserver(entries => {
             entries.forEach(entry => {
                 const el = entry.target;
